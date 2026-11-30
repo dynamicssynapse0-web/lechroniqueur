@@ -211,6 +211,10 @@ export default function Header({ rubriques = [] }) {
                     {LIBELLES_STATUT[moi.statut]}
                   </Link>
                 )}
+                {/* Indicateur de connexion : point vert si connecté */}
+                <span className={moi ? 'indicateur-connecte' : 'indicateur-deconnecte'} style={{ marginLeft: '8px', width: '8px', height: '8px', borderRadius: '50%', display: 'inline-block' }}>
+                  {moi ? '' : ''}
+                </span>
                 {moi.role === 'admin' && (
                   <Link href="/admin" className="lien-bouton">
                     Administration

@@ -38,3 +38,21 @@ span.pdp img {
   height: 20px;
   font-size: 0.65rem;
 }
+
+/* Indicateur de connexion (petit point en dessous de l'avatar) */
+.indicateur-connexion {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+.indicateur-connecte {
+  background-color: #22c55e; /* vert */
+  box-shadow: 0 0 2px rgba(34, 197, 94, 0.5);
+}
+.indicateur-deconnecte {
+  background-color: #ef4444; /* rouge */
+  box-shadow: 0 0 2px rgba(239, 68, 68, 0.5);
+}
