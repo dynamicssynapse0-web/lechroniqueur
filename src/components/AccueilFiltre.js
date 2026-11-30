@@ -11,7 +11,7 @@ const ARTICLES_PAR_LOT = 6;
 function AuteurArticle({ vue, className }) {
   return (
     <div className={className}>
-      <Avatar taille="m" photoUrl={vue.photoUrl} initiales={vue.initiales} />
+      <Avatar taille="m" photoUrl={vue.photoUrl} initiales={vue.initiales} estConnecte={vue.estConnecte} />
       <p>
         <strong>
           {vue.auteurLien ? <Link href={vue.auteurLien}>{vue.auteurNom}</Link> : vue.auteurNom}

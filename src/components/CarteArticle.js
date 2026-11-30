@@ -33,7 +33,7 @@ export default function CarteArticle({
         {article.resume && <p className="carte-resume">{article.resume}</p>}
         <div className="carte-meta">
           {!sansAuteur && (
-            <Avatar taille="s" photoUrl={auteur.photoUrl} initiales={auteur.initiales} />
+            <Avatar taille="s" photoUrl={auteur.photoUrl} initiales={auteur.initiales} estConnecte={true} />
           )}
           <p>
             {!sansAuteur && (

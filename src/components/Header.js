@@ -1,12 +1,16 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, createContext, useContext } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { creerClientNavigateur } from '../lib/supabase/client';
 import { destinationApresConnexion } from '../lib/destination';
 import './header-statut.css';
 import './header-menu.css';
+
+const ConnexionContext = createContext(null);
+
+export const useConnexion = () => useContext(ConnexionContext);
 
 const liens = [
   { href: '/journalistes', texte: 'Journalistes' },
@@ -18,6 +22,14 @@ const LIBELLES_STATUT = {
   en_attente: 'Vérification en cours',
   accepte: 'Demande acceptée',
   refuse: 'Demande refusée',
+};
+
+export const fournisseurConnexion = ({ enfants }) => {
+  return (
+    <ConnexionContext.Provider value={moi}>
+      {enfants}
+    </ConnexionContext.Provider>
+  );
 };
 
 export default function Header({ rubriques = [] }) {
@@ -124,7 +136,8 @@ export default function Header({ rubriques = [] }) {
   const groupeArticlesActif = chemin.startsWith('/rubrique');
 
   return (
-    <header className="entete">
+    <fournisseurConnexion>
+      <header className="entete">
       <div className="conteneur entete-interne">
         <div className="entete-barre">
           <Link href="/" className="logo">le<span>chroniqueur</span></Link>

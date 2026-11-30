@@ -174,6 +174,7 @@ export default function EditerProfil({ utilisateurId, photoChemin, identite, ini
                   taille="xl"
                   photoUrl={apercuPhoto || photoUrl}
                   initiales={initiales(identite)}
+                  estConnecte={true}
                 />
                 <div className="bloc-photo-champ">
                   <input

@@ -43,7 +43,7 @@ export default function UneEtPile({ articles }) {
             {une.resume && <p className="carte-resume">{une.resume}</p>}
 
             <div className="une-auteur">
-              <Avatar taille="m" photoUrl={une.photoUrl} initiales={une.initiales} />
+              <Avatar taille="m" photoUrl={une.photoUrl} initiales={une.initiales} estConnecte={true} />
               <p>
                 <strong>
                   {une.auteurLien ? <Link href={une.auteurLien}>{une.auteurNom}</Link> : une.auteurNom}
@@ -85,7 +85,7 @@ export default function UneEtPile({ articles }) {
                       {a.categorie && <span className="etiquette-rubrique">{a.categorie}</span>}
                       <span className="pile-titre">{a.titre}</span>
                       <span className="pile-meta">
-                        <Avatar taille="s" photoUrl={a.photoUrl} initiales={a.initiales} />
+                        <Avatar taille="s" photoUrl={a.photoUrl} initiales={a.initiales} estConnecte={true} />
                         <span>{a.auteurNom} · {a.dateTexte}</span>
                       </span>
                     </span>
