@@ -77,16 +77,15 @@ function UnePrincipale({ vue }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={vue.imageUrl} alt="" fetchPriority="high" />
       </Link>
-        {vue.categorie && <p className="etiquette-rubrique">{vue.categorie}</p>}
-        <h3>
-          <Link href={vue.lien}>{vue.titre}</Link>
-        </h3>
-        {vue.resume && <p className="carte-resume">{vue.resume}</p>}
-        <AuteurArticle vue={vue} className="une-principale-auteur" />
-        <Link href={vue.lien} className="btn-principal btn-lien une-principale-lire">
-          Lire l’article <span aria-hidden="true">→</span>
-        </Link>
-      </div>
+      {vue.categorie && <p className="etiquette-rubrique">{vue.categorie}</p>}
+      <h3>
+        <Link href={vue.lien}>{vue.titre}</Link>
+      </h3>
+      {vue.resume && <p className="carte-resume">{vue.resume}</p>}
+      <AuteurArticle vue={vue} className="une-principale-auteur" />
+      <Link href={vue.lien} className="btn-principal btn-lien une-principale-lire">
+        Lire l’article <span aria-hidden="true">→</span>
+      </Link>
     </article>
   );
 }
