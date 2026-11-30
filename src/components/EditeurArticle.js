@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { creerClientNavigateur } from '../lib/supabase/client';
 import { revalidateArticlesPublies } from '../app/espace/actions';
+import { urlImageProxy } from '../lib/images';
 
 const CATEGORIES = [
   'Politique', 'Société', 'Économie', 'International', 'Sport',
@@ -102,7 +103,7 @@ export default function EditeurArticle({ utilisateurId, auteur, articleInitial =
   const minutes = Math.max(1, Math.round(mots / 200));
   const slugAffiche = aDejaPublie && slug ? slug : creerSlug(valeurs.titre) || 'titre-de-l-article';
   const urlStockee = imagePath
-    ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/couvertures/${imagePath}`
+    ? urlImageProxy(imagePath)
     : '';
   const urlAffichee = urlImage || urlStockee;
 

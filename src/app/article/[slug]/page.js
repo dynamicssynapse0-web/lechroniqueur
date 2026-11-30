@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Avatar from '../../../components/Avatar';
 import TexteArticle from '../../../components/TexteArticle';
 import { lireArticle } from '../../../lib/publics';
-import { urlImage } from '../../../lib/images';
+import { urlImage, urlImageProxy } from '../../../lib/images';
 import { formaterDate, minutesLecture } from '../../../lib/format';
 import { rubriqueParNom } from '../../../lib/rubriques';
 import { SITE_URL } from '../../../lib/site-url';
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   const article = await lireArticle(slug);
   if (!article) return {};
 
-  const image = urlImage(article.image_path);
+  const image = urlImageProxy(article.image_path);
   const auteur = article.auteur;
   const nomAuteur = auteur ? `${auteur.prenom} ${auteur.nom}`.trim() : '';
   const urlAuteur = auteur ? `${SITE_URL}${lienJournaliste(auteur)}` : '';
@@ -59,7 +59,7 @@ export default async function PageArticle({ params }) {
   const article = await lireArticle(slug);
   if (!article) notFound();
 
-  const image = urlImage(article.image_path);
+  const image = urlImageProxy(article.image_path);
   const auteur = auteurAffichage(article.auteur);
   const nomAuteur = auteur.nom;
   const lienAuteur = auteur.lien;

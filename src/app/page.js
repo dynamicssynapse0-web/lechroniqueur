@@ -1,6 +1,6 @@
 import AccueilFiltre from '../components/AccueilFiltre';
 import { lireArticlesPublies } from '../lib/publics';
-import { urlImage } from '../lib/images';
+import { urlImage, urlImageProxy } from '../lib/images';
 import { rubriquesDepuisArticles } from '../lib/rubriques';
 import { formaterDate } from '../lib/format';
 import { auteurAffichage, normaliser } from '../lib/journalistes';
@@ -20,7 +20,7 @@ function versVue(a) {
   return {
     ...a,
     lien: `/article/${a.slug}`,
-    imageUrl: urlImage(a.image_path),
+    imageUrl: urlImageProxy(a.image_path),
     dateTexte: formaterDate(a.publie_le),
     dateIso: a.publie_le,
     auteurNom: auteur.nom,

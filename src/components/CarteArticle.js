@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Avatar from './Avatar';
-import { urlImage } from '../lib/images';
+import { urlImage, urlImageProxy } from '../lib/images';
 import { auteurAffichage } from '../lib/journalistes';
 import { formaterDate } from '../lib/format';
 import './carte-article.css';
@@ -12,7 +12,7 @@ export default function CarteArticle({
   sansAuteur = false,
 }) {
   const Titre = niveau;
-  const image = urlImage(article.image_path);
+  const image = urlImageProxy(article.image_path);
   const j = article.auteur;
   const auteur = auteurAffichage(j);
   const lien = `/article/${article.slug}`;
