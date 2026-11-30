@@ -8,10 +8,6 @@ import { destinationApresConnexion } from '../lib/destination';
 import './header-statut.css';
 import './header-menu.css';
 
-const ConnexionContext = createContext(null);
-
-export const useConnexion = () => useContext(ConnexionContext);
-
 const liens = [
   { href: '/journalistes', texte: 'Journalistes' },
   { href: '/a-propos', texte: 'À propos' },
@@ -22,14 +18,6 @@ const LIBELLES_STATUT = {
   en_attente: 'Vérification en cours',
   accepte: 'Demande acceptée',
   refuse: 'Demande refusée',
-};
-
-export const fournisseurConnexion = ({ enfants }) => {
-  return (
-    <ConnexionContext.Provider value={moi}>
-      {enfants}
-    </ConnexionContext.Provider>
-  );
 };
 
 export default function Header({ rubriques = [] }) {
@@ -136,8 +124,7 @@ export default function Header({ rubriques = [] }) {
   const groupeArticlesActif = chemin.startsWith('/rubrique');
 
   return (
-    <fournisseurConnexion>
-      <header className="entete">
+    <header className="entete">
       <div className="conteneur entete-interne">
         <div className="entete-barre">
           <Link href="/" className="logo">le<span>chroniqueur</span></Link>
@@ -208,9 +195,8 @@ export default function Header({ rubriques = [] }) {
               >
                 {lien.texte}
               </Link>
-            ))}
+            ))
           </nav>
-
           <div className="acces">
             {moi ? (
               <>
@@ -224,10 +210,6 @@ export default function Header({ rubriques = [] }) {
                     {LIBELLES_STATUT[moi.statut]}
                   </Link>
                 )}
-                {/* Indicateur de connexion : point vert si connecté */}
-                <span className={moi ? 'indicateur-connecte' : 'indicateur-deconnecte'} style={{ marginLeft: '8px', width: '8px', height: '8px', borderRadius: '50%', display: 'inline-block' }}>
-                  {moi ? '' : ''}
-                </span>
                 {moi.role === 'admin' && (
                   <Link href="/admin" className="lien-bouton">
                     Administration

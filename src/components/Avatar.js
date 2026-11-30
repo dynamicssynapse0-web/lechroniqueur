@@ -2,8 +2,7 @@ import './avatar.css';
 
 // Photo de profil ronde, ou les initiales quand il n'y a pas de photo.
 // Décorative : le nom de la personne est toujours écrit à côté.
-// Indique l'état de connexion : point vert = connecté, point rouge = déconnecté
-export default function Avatar({ photoUrl = '', initiales = '?', taille = 'm', estConnecte }) {
+export default function Avatar({ photoUrl = '', initiales = '?', taille = 'm' }) {
   return (
     <span className={`pdp pdp-${taille}`} aria-hidden="true">
       {photoUrl ? (
@@ -11,7 +10,7 @@ export default function Avatar({ photoUrl = '', initiales = '?', taille = 'm', e
         <img src={photoUrl} alt="" loading="lazy" />
       ) : (
         initiales
-      )}      
+      )}
     </span>
   );
 }
