@@ -1,10 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Avatar from './Avatar';
 import CarteArticle from './CarteArticle';
 import { normaliser } from '../lib/journalistes';
+
+const ARTICLES_PAR_LOT = 6;
 
 function AuteurArticle({ vue, className }) {
   return (
@@ -23,9 +25,92 @@ function AuteurArticle({ vue, className }) {
   );
 }
 
+function IconeRecherche() {
+  return (
+    <svg
+      className="recherche-icone"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m16.5 16.5 4 4" />
+    </svg>
+  );
+}
+
+function UnePrincipale({ vue }) {
+  return (
+    <article className="une-principale">
+      {vue.imageUrl && (
+        <Link
+          href={vue.lien}
+          className="une-principale-image"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={vue.imageUrl} alt="" fetchPriority="high" />
+        </Link>
+      )}
+
+      <div className="une-principale-corps">
+        {vue.categorie && <p className="etiquette-rubrique">{vue.categorie}</p>}
+        <h3>
+          <Link href={vue.lien}>{vue.titre}</Link>
+        </h3>
+        {vue.resume && <p className="carte-resume">{vue.resume}</p>}
+        <AuteurArticle vue={vue} className="une-principale-auteur" />
+        <Link href={vue.lien} className="btn-principal btn-lien une-principale-lire">
+          Lire l’article <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+function CarteLaterale({ vue }) {
+  return (
+    <li>
+      <Link href={vue.lien} className="une-liste-lien">
+        <span className="une-liste-vignette" aria-hidden="true">
+          {vue.imageUrl && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={vue.imageUrl} alt="" loading="lazy" decoding="async" />
+          )}
+        </span>
+        <span className="une-liste-texte">
+          {vue.categorie && <span className="etiquette-rubrique">{vue.categorie}</span>}
+          <span className="une-liste-titre">{vue.titre}</span>
+          <span className="une-liste-meta">
+            {vue.auteurNom}
+            {vue.auteurMedia ? `, ${vue.auteurMedia}` : ''} · {vue.dateTexte}
+          </span>
+        </span>
+      </Link>
+    </li>
+  );
+}
+
 export default function AccueilFiltre({ articles, rubriques = [] }) {
   const [recherche, setRecherche] = useState('');
   const [rubrique, setRubrique] = useState('');
+  const [nbAffiches, setNbAffiches] = useState(ARTICLES_PAR_LOT);
+  const champRecherche = useRef(null);
+
+  const compteurs = useMemo(() => {
+    const parRubrique = new Map();
+    for (const article of articles) {
+      if (article.categorie) {
+        parRubrique.set(article.categorie, (parRubrique.get(article.categorie) ?? 0) + 1);
+      }
+    }
+    return parRubrique;
+  }, [articles]);
 
   const mots = normaliser(recherche).split(' ').filter(Boolean);
   const actif = mots.length > 0 || rubrique !== '';
@@ -38,32 +123,65 @@ export default function AccueilFiltre({ articles, rubriques = [] }) {
   function reinitialiser() {
     setRecherche('');
     setRubrique('');
+    setNbAffiches(ARTICLES_PAR_LOT);
+    champRecherche.current?.focus();
   }
 
-  const avecUne = visibles.length >= 2;
-  const avecFil = visibles.length > 4;
-  const titreResultats = actif
+  function changerRecherche(e) {
+    setRecherche(e.target.value);
+    setNbAffiches(ARTICLES_PAR_LOT);
+  }
+
+  function effacerRecherche() {
+    setRecherche('');
+    setNbAffiches(ARTICLES_PAR_LOT);
+    champRecherche.current?.focus();
+  }
+
+  function choisirRubrique(nom) {
+    setRubrique(nom);
+    setNbAffiches(ARTICLES_PAR_LOT);
+  }
+
+  const une = visibles[0];
+  const laterales = visibles.slice(1, 4);
+  const reste = visibles.slice(4);
+  const affiches = reste.slice(0, nbAffiches);
+  const restants = reste.length - affiches.length;
+
+  const titrePrincipal = actif
     ? visibles.length > 1
       ? 'Articles correspondants'
       : 'Article correspondant'
-    : avecUne
-      ? 'À la une'
-      : 'Article publié';
+    : 'À la une';
 
   return (
     <div className="accueil-filtre">
-      <div className="filtres-articles" role="search">
-        <div className="champ">
+      <div className="barre-filtres" role="search">
+        <div className="recherche-articles">
+          <IconeRecherche />
           <label htmlFor="filtre-recherche" className="sr-only">
             Rechercher un article, un mot-clé ou un journaliste
           </label>
           <input
+            ref={champRecherche}
             id="filtre-recherche"
             type="search"
             value={recherche}
-            onChange={(e) => setRecherche(e.target.value)}
-            placeholder="Rechercher un article, un mot-clé ou un journaliste…"
+            onChange={changerRecherche}
+            placeholder="Rechercher un article, un sujet ou un journaliste…"
+            autoComplete="off"
           />
+          {recherche && (
+            <button
+              type="button"
+              className="recherche-effacer"
+              onClick={effacerRecherche}
+              aria-label="Effacer la recherche"
+            >
+              <span aria-hidden="true">✕</span>
+            </button>
+          )}
         </div>
 
         <div className="pilules-rubriques" role="group" aria-label="Filtrer par rubrique">
@@ -71,9 +189,10 @@ export default function AccueilFiltre({ articles, rubriques = [] }) {
             type="button"
             className={rubrique === '' ? 'pilule-rubrique active' : 'pilule-rubrique'}
             aria-pressed={rubrique === ''}
-            onClick={() => setRubrique('')}
+            onClick={() => choisirRubrique('')}
           >
             Tout
+            <span className="pilule-compte">{articles.length}</span>
           </button>
           {rubriques.map((r) => (
             <button
@@ -81,9 +200,10 @@ export default function AccueilFiltre({ articles, rubriques = [] }) {
               type="button"
               className={rubrique === r.nom ? 'pilule-rubrique active' : 'pilule-rubrique'}
               aria-pressed={rubrique === r.nom}
-              onClick={() => setRubrique(r.nom)}
+              onClick={() => choisirRubrique(r.nom)}
             >
               {r.nom}
+              <span className="pilule-compte">{compteurs.get(r.nom) ?? 0}</span>
             </button>
           ))}
         </div>
@@ -93,110 +213,92 @@ export default function AccueilFiltre({ articles, rubriques = [] }) {
         <p>
           {rubrique ? (
             <>
-              <span className="etiquette-rubrique">{rubrique}</span> —{' '}
+              <span className="etiquette-rubrique">{rubrique}</span>
+              <span className="filtres-separateur" aria-hidden="true">·</span>
             </>
           ) : (
-            'Tous les articles — '
+            <span className="filtres-rubrique">Tous les articles</span>
           )}
-          {visibles.length} publication{visibles.length > 1 ? 's' : ''}
+          <strong>{visibles.length}</strong>{' '}
+          publication{visibles.length > 1 ? 's' : ''}
           {actif ? ` trouvée${visibles.length > 1 ? 's' : ''}` : ''}
         </p>
         {actif && (
           <button type="button" className="fil-effacer" onClick={reinitialiser}>
-            Réinitialiser le filtre
+            Réinitialiser les filtres
           </button>
         )}
       </div>
 
       {visibles.length === 0 ? (
-        <p className="vide">Aucun article trouvé.</p>
+        <div className="vide-articles">
+          <p className="vide-articles-titre">Aucun article ne correspond à votre recherche.</p>
+          <p>Essayez un autre mot-clé ou choisissez une autre rubrique.</p>
+          <button type="button" className="btn-secondaire" onClick={reinitialiser}>
+            Réinitialiser les filtres
+          </button>
+        </div>
       ) : (
-        <div className={avecFil ? 'accueil-editorial' : 'accueil-editorial sans-fil'}>
+        <>
           <section className="une-colonne" aria-labelledby="titre-une">
             <h2 id="titre-une" className="titre-section titre-colonne">
-              {titreResultats}
+              {titrePrincipal}
             </h2>
 
-            {avecUne ? (
-              <>
-                <article className="une-principale">
-                  {visibles[0].imageUrl && (
-                    <Link
-                      href={visibles[0].lien}
-                      className="une-principale-image"
-                      tabIndex={-1}
-                      aria-hidden="true"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={visibles[0].imageUrl} alt="" />
-                    </Link>
-                  )}
-
-                  <div className="une-principale-corps">
-                    {visibles[0].categorie && (
-                      <p className="etiquette-rubrique">{visibles[0].categorie}</p>
-                    )}
-                    <h3>
-                      <Link href={visibles[0].lien}>{visibles[0].titre}</Link>
-                    </h3>
-                    {visibles[0].resume && <p className="carte-resume">{visibles[0].resume}</p>}
-                    <AuteurArticle vue={visibles[0]} className="une-principale-auteur" />
-                    <Link
-                      href={visibles[0].lien}
-                      className="btn-principal btn-lien une-principale-lire"
-                    >
-                      Lire l’article
-                    </Link>
-                  </div>
-                </article>
-
-                <div className="une-suite">
-                  <h3 className="sous-titre-colonne">À découvrir aussi</h3>
-                  <div className="grille-a-la-une">
-                    {visibles.slice(1, 4).map((a) => (
-                      <CarteArticle key={a.id} article={a} />
-                    ))}
-                  </div>
-                </div>
-              </>
-            ) : (
+            {visibles.length === 1 ? (
               <div className="carte-unique">
-                {visibles.map((a) => (
-                  <CarteArticle key={a.id} article={a} grande />
-                ))}
+                <CarteArticle article={une} grande />
+              </div>
+            ) : (
+              <div className="une-editoriale">
+                <UnePrincipale vue={une} />
+
+                <div className="une-laterale">
+                  <h3 className="sous-titre-colonne">À découvrir aussi</h3>
+                  <ul className="une-liste">
+                    {laterales.map((a) => (
+                      <CarteLaterale key={a.id} vue={a} />
+                    ))}
+                  </ul>
+                </div>
               </div>
             )}
           </section>
 
-          {avecFil && (
+          {reste.length > 0 && (
             <section className="fil-publications" aria-labelledby="titre-fil">
-              <h2 id="titre-fil" className="titre-section titre-colonne">
-                Dernières publications
-              </h2>
-              <ul className="fil-liste">
-                {visibles.slice(4).map((a) => (
-                  <li key={a.id} className="fil-item">
-                    <Link href={a.lien} className="fil-lien">
-                      {a.categorie && <span className="etiquette-rubrique">{a.categorie}</span>}
-                      <span className="fil-titre">{a.titre}</span>
-                      {a.extrait && <span className="fil-extrait">{a.extrait}</span>}
-                      <span className="fil-meta">
-                        <span className="fil-auteur">
-                          <Avatar taille="s" photoUrl={a.photoUrl} initiales={a.initiales} />
-                          <span>
-                            {a.auteurNom}
-                            {a.auteurMedia ? `, ${a.auteurMedia}` : ''}
-                          </span>
-                        </span>
-                        <time dateTime={a.dateIso}>{a.dateTexte}</time>
-                      </span>
-                    </Link>
-                  </li>
+              <div className="entete-section">
+                <h2 id="titre-fil" className="titre-section titre-colonne">
+                  {actif ? 'Autres résultats' : 'Dernières publications'}
+                </h2>
+                {!actif && <p className="entete-section-note">Mises en ligne récemment</p>}
+              </div>
+
+              <div className="grille-articles grille-actualites">
+                {affiches.map((a) => (
+                  <CarteArticle key={a.id} article={a} />
                 ))}
-              </ul>
+              </div>
+
+              {restants > 0 && (
+                <div className="charger-plus">
+                  <button
+                    type="button"
+                    className="btn-charger"
+                    onClick={() => setNbAffiches((n) => n + ARTICLES_PAR_LOT)}
+                  >
+                    Afficher plus d’articles
+                    <span>{restants}</span>
+                  </button>
+                  <p className="charger-progression">
+                    {Math.min(4 + affiches.length, visibles.length)} articles affichés sur{' '}
+                    {visibles.length}
+                  </p>
+                </div>
+              )}
             </section>
           )}
-        </div>
+        </>
       )}
     </div>
   );

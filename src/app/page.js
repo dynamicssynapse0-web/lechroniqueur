@@ -3,7 +3,7 @@ import { lireArticlesPublies } from '../lib/publics';
 import { urlImage } from '../lib/images';
 import { rubriquesDepuisArticles } from '../lib/rubriques';
 import { formaterDate } from '../lib/format';
-import { auteurAffichage, extrait, normaliser } from '../lib/journalistes';
+import { auteurAffichage, normaliser } from '../lib/journalistes';
 
 export const revalidate = 60;
 
@@ -19,10 +19,10 @@ function versVue(a) {
   const auteur = auteurAffichage(j);
   return {
     ...a,
-    extrait: extrait(a.resume, 110),
     lien: `/article/${a.slug}`,
     imageUrl: urlImage(a.image_path),
     dateTexte: formaterDate(a.publie_le),
+    dateIso: a.publie_le,
     auteurNom: auteur.nom,
     auteurMedia: j?.media || '',
     auteurLien: auteur.lien,
@@ -40,8 +40,14 @@ export default async function Accueil() {
   const rubriques = rubriquesDepuisArticles(articles);
 
   return (
-    <section id="articles">
-      <h1>Les articles de ceux qui font l’actualité</h1>
+    <section id="articles" className="accueil">
+      <header className="accueil-intro">
+        <p className="accueil-sur-titre">L’actualité racontée par des journalistes vérifiés</p>
+        <h1>Les articles de ceux qui font l’actualité</h1>
+        <p className="accueil-chapeau">
+          Enquêtes, analyses et reportages de journalistes vérifiés, à découvrir dès maintenant.
+        </p>
+      </header>
 
       {vues.length === 0 ? (
         <p className="vide">Aucun article n’est publié pour le moment.</p>

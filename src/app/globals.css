@@ -44,8 +44,13 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-.conteneur { max-width: 1040px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
-.contenu { padding-top: 24px; padding-bottom: 32px; min-height: 70vh; }
+.conteneur {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-left: clamp(16px, 4vw, 24px);
+  padding-right: clamp(16px, 4vw, 24px);
+}
+.contenu { padding-top: 24px; padding-bottom: 40px; min-height: 70vh; }
 
 .lien-evitement {
   position: absolute;

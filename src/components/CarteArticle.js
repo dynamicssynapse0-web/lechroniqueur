@@ -22,7 +22,7 @@ export default function CarteArticle({
       <Link href={lien} className="carte-image" tabIndex={-1} aria-hidden="true">
         {image && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt="" loading={grande ? 'eager' : 'lazy'} />
+          <img src={image} alt="" loading={grande ? 'eager' : 'lazy'} decoding="async" />
         )}
       </Link>
       <div className="carte-corps">
