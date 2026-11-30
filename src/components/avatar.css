@@ -25,3 +25,16 @@ span.pdp img {
 .pdp-m { width: 44px; height: 44px; font-size: 1rem; }
 .pdp-l { width: 64px; height: 64px; font-size: 1.3rem; border-width: 3px; }
 .pdp-xl { width: 96px; height: 96px; font-size: 1.9rem; border-width: 4px; }
+
+/* Couleurs d'indicateur en ligne/ hors ligne */
+.pdp-bg-success {
+  --rouge: #22c55e; /* vert */
+}
+.pdp-bg-danger {
+  --rouge: #ef4444; /* rouge */
+}
+.pdp-rounde {
+  width: 20px;
+  height: 20px;
+  font-size: 0.65rem;
+}

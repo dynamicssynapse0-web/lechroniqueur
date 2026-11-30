@@ -46,19 +46,37 @@ function IconeRecherche() {
 function UnePrincipale({ vue }) {
   return (
     <article className="une-principale">
-      {vue.imageUrl && (
-        <Link
-          href={vue.lien}
-          className="une-principale-image"
-          tabIndex={-1}
-          aria-hidden="true"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={vue.imageUrl} alt="" fetchPriority="high" />
-        </Link>
-      )}
+      <div className="une-en-tete">
+        {vue.photoUrl && (
+          <>
+            <img
+              src={vue.photoUrl}
+              alt={vue.titre}
+              className="photo-journaliste-une"
+              loading="lazy"
+            />
+            {vue.enLigne ? (
+              <button className="btn-indicateur pdp pdp-xs pdp-rounde pdp-bg-success" aria-label="Journaliste en ligne">
+                En ligne
+              </button>
+            ) : (
+              <button className="btn-indicateur pdp pdp-xs pdp-rounde pdp-bg-danger" aria-label="Journaliste hors ligne">
+                Hors ligne
+              </button>
+            )}
+          </>
+        )}
+      </div>
 
-      <div className="une-principale-corps">
+      <Link
+        href={vue.lien}
+        className="une-principale-image"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={vue.imageUrl} alt="" fetchPriority="high" />
+      </Link>
         {vue.categorie && <p className="etiquette-rubrique">{vue.categorie}</p>}
         <h3>
           <Link href={vue.lien}>{vue.titre}</Link>

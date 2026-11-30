@@ -17,6 +17,9 @@ const LIMITE_ARTICLES = 500;
 function versVue(a) {
   const j = a.auteur;
   const auteur = auteurAffichage(j);
+  // Pour l'instant, on indique toujours "en ligne" ;
+  // une détection temps réel sera ajoutée plus tard via l'état d'authentification
+  const enLigne = true;
   return {
     ...a,
     lien: `/article/${a.slug}`,
@@ -31,6 +34,7 @@ function versVue(a) {
     recherche: normaliser(
       [a.titre, a.resume, a.categorie, auteur.nom, j?.media || ''].join(' ')
     ),
+    enLigne,
   };
 }
 
