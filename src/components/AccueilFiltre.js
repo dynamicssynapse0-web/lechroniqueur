@@ -47,24 +47,24 @@ function UnePrincipale({ vue }) {
   return (
     <article className="une-principale">
       <div className="une-en-tete">
+        {/* Toujours afficher le bouton indicateur en ligne/ hors ligne */}
+        {vue.enLigne ? (
+          <button className="btn-indicateur pdp pdp-xs pdp-rounde pdp-bg-success" aria-label="Journaliste en ligne">
+            En ligne
+          </button>
+        ) : (
+          <button className="btn-indicateur pdp pdp-xs pdp-rounde pdp-bg-danger" aria-label="Journaliste hors ligne">
+            Hors ligne
+          </button>
+        )}
+        {/* Photo de l'auteur en option */}
         {vue.photoUrl && (
-          <>
-            <img
-              src={vue.photoUrl}
-              alt={vue.titre}
-              className="photo-journaliste-une"
-              loading="lazy"
-            />
-            {vue.enLigne ? (
-              <button className="btn-indicateur pdp pdp-xs pdp-rounde pdp-bg-success" aria-label="Journaliste en ligne">
-                En ligne
-              </button>
-            ) : (
-              <button className="btn-indicateur pdp pdp-xs pdp-rounde pdp-bg-danger" aria-label="Journaliste hors ligne">
-                Hors ligne
-              </button>
-            )}
-          </>
+          <img
+            src={vue.photoUrl}
+            alt={vue.titre}
+            className="photo-journaliste-une"
+            loading="lazy"
+          />
         )}
       </div>
 
