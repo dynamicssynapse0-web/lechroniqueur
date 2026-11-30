@@ -133,7 +133,9 @@ export default function AdminDemandes({ demandesInitiales }) {
       if (reponse.ok) {
         const resultat = await reponse.json();
         const email = resultat.email?.ok ? 'email envoyé' : 'email non envoyé';
-        const whatsapp = resultat.whatsapp?.ok ? 'WhatsApp envoyé' : 'WhatsApp indisponible';
+        const whatsapp = resultat.whatsapp?.ok
+          ? `WhatsApp accepté${resultat.whatsapp.statut ? ` (${resultat.whatsapp.statut})` : ''}`
+          : `WhatsApp non envoyé${resultat.whatsapp?.detail ? ` : ${resultat.whatsapp.detail}` : ''}`;
         notifications = ` Notification : ${email}, ${whatsapp}.`;
       } else {
         notifications = ' Notification indisponible.';

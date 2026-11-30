@@ -86,13 +86,13 @@ async function envoyerWhatsapp({ telephone, consentement, prenom, statut, motif 
   const token = process.env.WHATSAPP_TOKEN;
   const identifiant = process.env.WHATSAPP_PHONE_NUMBER_ID;
   if (!token || !identifiant) {
-    return { ok: false, detail: 'WhatsApp Cloud API non configurée' };
+    console.error('[whatsapp] WHATSAPP_TOKEN ou WHATSAPP_PHONE_NUMBER_ID absent');
+    return { ok: false, detail: 'WhatsApp Cloud API non configurée (vérifier Vercel)' };
   }
 
   const accepte = statut === 'accepte';
-  // Meta exige désormais des variables nommées ({{prenom}}, {{motif}}) et non
-  // plus des variables positionnelles ({{1}}, {{2}}). Chaque valeur est donc
-  // envoyée avec son parameter_name.
+  // Les templates Meta sont créés avec des variables nommées ({{prenom}},
+  // {{motif}}) : chaque valeur est envoyée avec son parameter_name.
   const parametres = accepte
     ? [{ type: 'text', parameter_name: 'prenom', text: prenom || '' }]
     : [
@@ -104,7 +104,12 @@ async function envoyerWhatsapp({ telephone, consentement, prenom, statut, motif 
         },
       ];
 
-  const version = process.env.WHATSAPP_API_VERSION || 'v25.0';
+  const version = process.env.WHATSAPP_API_VERSION || 'v27.0';
+  if (!/^v\d+\.\d+$/.test(version)) {
+    console.error('[whatsapp] version Graph API invalide :', version);
+    return { ok: false, detail: 'Version Graph API invalide (vérifier Vercel)' };
+  }
+  const template = accepte ? 'demande_acceptee' : 'demande_refusee';
 
   try {
     const reponse = await fetch(
@@ -117,10 +122,11 @@ async function envoyerWhatsapp({ telephone, consentement, prenom, statut, motif 
         },
         body: JSON.stringify({
           messaging_product: 'whatsapp',
+          recipient_type: 'individual',
           to: numero,
           type: 'template',
           template: {
-            name: accepte ? 'demande_acceptee' : 'demande_refusee',
+            name: template,
             language: { code: 'fr' },
             components: [{ type: 'body', parameters: parametres }],
           },
@@ -128,10 +134,29 @@ async function envoyerWhatsapp({ telephone, consentement, prenom, statut, motif 
       }
     );
     const data = await reponse.json().catch(() => ({}));
-    return reponse.ok
-      ? { ok: true, id: data.messages?.[0]?.id ?? null }
-      : { ok: false, detail: data.error?.message || `HTTP ${reponse.status}` };
+    if (!reponse.ok) {
+      const erreur = data.error ?? {};
+      console.error('[whatsapp] envoi refusé par Meta', {
+        httpStatus: reponse.status,
+        code: erreur.code,
+        subcode: erreur.error_subcode,
+        type: erreur.type,
+        message: erreur.message,
+        fbtrace_id: erreur.fbtrace_id,
+        template,
+      });
+      return { ok: false, detail: erreur.message || `HTTP ${reponse.status}` };
+    }
+
+    // Une réponse 200 signifie seulement que Meta a accepté la requête.
+    // La livraison est confirmée plus tard par les webhooks de statut.
+    return {
+      ok: true,
+      id: data.messages?.[0]?.id ?? null,
+      statut: data.messages?.[0]?.message_status ?? null,
+    };
   } catch (erreur) {
+    console.error('[whatsapp] erreur réseau :', erreur);
     return { ok: false, detail: erreur.message };
   }
 }
@@ -190,12 +215,16 @@ export async function POST(request) {
       const { data } = await admin.auth.admin.getUserById(id);
       telephone = data?.user?.user_metadata?.telephone ?? null;
       consentement = Boolean(data?.user?.user_metadata?.whatsapp_consent);
-    } catch {
-      // Lecture impossible : on tente le repli ci-dessous.
+    } catch (erreur) {
+      console.error('[whatsapp] lecture des métadonnées utilisateur impossible :', erreur.message);
     }
+  } else {
+    console.error('[whatsapp] SUPABASE_SERVICE_ROLE_KEY absente : consentement introuvable');
   }
 
-  if (!telephone) {
+  // Repli uniquement si le consentement a pu être lu dans auth.users :
+  // la seule présence d'un numéro dans profiles ne prouve pas l'accord.
+  if (consentement && !telephone) {
     const { data } = await supabase
       .from('profiles')
       .select('telephone')

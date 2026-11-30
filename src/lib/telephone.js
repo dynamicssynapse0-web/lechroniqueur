@@ -12,7 +12,9 @@ export function normaliserTelephone(saisie) {
   return `+237${chiffres}`;
 }
 
-// L'API WhatsApp attend le numéro sans le signe « + ».
+// L'API WhatsApp attend une destination E.164 avec le signe « + ».
+// Sans le « + », Meta prépend l'indicatif du numéro Business (ex. +237237...)
+// et le message part vers un mauvais numéro.
 export function telephoneWhatsapp(e164) {
-  return typeof e164 === 'string' ? e164.replace(/\D/g, '') : '';
+  return typeof e164 === 'string' && /^\+[1-9]\d{7,14}$/.test(e164) ? e164 : '';
 }
