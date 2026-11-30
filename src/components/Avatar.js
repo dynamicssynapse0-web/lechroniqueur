@@ -11,10 +11,7 @@ export default function Avatar({ photoUrl = '', initiales = '?', taille = 'm', e
         <img src={photoUrl} alt="" loading="lazy" />
       ) : (
         initiales
-      )}
-      {estConnecte !== undefined && (
-        <span className="indicateur-connexion {" + (estConnecte ? 'indicateur-connecte' : 'indicateur-deconnecte') + "}" />
-      )}
+      )}      
     </span>
   );
 }
