@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Avatar from './Avatar';
+import BoutonCertifie from './BoutonCertifie';
 import { PAYS } from '../lib/pays';
 import { initiales } from '../lib/journalistes';
 import { urlPhoto } from '../lib/photos';
@@ -176,6 +177,7 @@ export default function EditerProfil({ utilisateurId, photoChemin, identite, ini
                   initiales={initiales(identite)}
                 />
                 <div className="bloc-photo-champ">
+                  {lienPublic && <BoutonCertifie href={lienPublic} />}
                   <input
                     key={cleFichier}
                     id="photo"

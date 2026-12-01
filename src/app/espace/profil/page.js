@@ -54,7 +54,7 @@ export default async function MonProfil() {
           ville: profil.ville ?? '',
           pays: profil.pays ?? '',
         }}
-        lienPublic={lienPublic}
+        lienPublic={fiche ? lienPublic : null}
       />
     </section>
   );
