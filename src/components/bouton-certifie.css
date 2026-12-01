@@ -1,0 +1,40 @@
+.bouton-certifie {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 5px 10px;
+  border: 1px solid var(--rouge);
+  border-radius: 999px;
+  background: #fff7f5;
+  color: var(--rouge-fonce);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+.bouton-certifie:hover {
+  background: var(--rouge);
+  color: #fff;
+}
+.bouton-certifie:focus-visible {
+  outline: 3px solid var(--bleu);
+  outline-offset: 2px;
+}
+.bouton-certifie-icone {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--rouge);
+  color: #fff;
+  font-size: 0.65rem;
+}
+.bouton-certifie:hover .bouton-certifie-icone {
+  background: #fff;
+  color: var(--rouge);
+}

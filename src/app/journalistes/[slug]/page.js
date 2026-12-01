@@ -1,6 +1,7 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import Avatar from '../../../components/Avatar';
+import BoutonCertifie from '../../../components/BoutonCertifie';
 import CarteArticle from '../../../components/CarteArticle';
 import { lireJournaliste, lireArticlesDe } from '../../../lib/profils';
 import {
@@ -97,6 +98,7 @@ export default async function ProfilJournaliste({ params }) {
         <Avatar taille="xl" photoUrl={photo} initiales={initiales(j)} />
         <div>
           <h1>{nom}</h1>
+          <BoutonCertifie href={canonique} />
           {j.media && <p className="profil-media">{j.media}</p>}
           {lieu(j) && <p className="profil-lieu">{lieu(j)}</p>}
           {j.bio && <p className="profil-bio">{j.bio}</p>}

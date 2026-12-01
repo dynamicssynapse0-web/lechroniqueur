@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Avatar from '../../../components/Avatar';
+import BoutonCertifie from '../../../components/BoutonCertifie';
 import TexteArticle from '../../../components/TexteArticle';
 import { lireArticle } from '../../../lib/publics';
 import { urlImage, urlImageProxy } from '../../../lib/images';
@@ -106,6 +107,7 @@ export default async function PageArticle({ params }) {
 
         <div className="signature-bloc">
           <Avatar taille="m" photoUrl={photoAuteur} initiales={initialesAuteur} />
+          {lienAuteur && <BoutonCertifie href={lienAuteur} />}
           <p className="signature">
             Par{' '}
             {lienAuteur ? <Link href={lienAuteur}>{nomAuteur}</Link> : nomAuteur}
@@ -131,6 +133,7 @@ export default async function PageArticle({ params }) {
             <div className="auteur-ligne">
               <Avatar taille="l" photoUrl={photoAuteur} initiales={initialesAuteur} />
               <div>
+                {lienAuteur && <BoutonCertifie href={lienAuteur} />}
                 <p>
                   <strong>
                     {lienAuteur ? <Link href={lienAuteur}>{nomAuteur}</Link> : nomAuteur}

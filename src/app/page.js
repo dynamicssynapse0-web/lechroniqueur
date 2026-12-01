@@ -17,9 +17,6 @@ const LIMITE_ARTICLES = 500;
 function versVue(a) {
   const j = a.auteur;
   const auteur = auteurAffichage(j);
-  // Pour l'instant, on indique "en ligne"=true pour afficher le point vert
-  // Le système complet de détection temps réel sera ajouté plus tard
-  const estConnecte = true;
   return {
     ...a,
     lien: `/article/${a.slug}`,
@@ -34,7 +31,6 @@ function versVue(a) {
     recherche: normaliser(
       [a.titre, a.resume, a.categorie, auteur.nom, j?.media || ''].join(' ')
     ),
-    estConnecte,
   };
 }
 

@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Avatar from './Avatar';
+import BoutonCertifie from './BoutonCertifie';
 import CarteArticle from './CarteArticle';
 import { normaliser } from '../lib/journalistes';
 
@@ -11,7 +12,7 @@ const ARTICLES_PAR_LOT = 6;
 function AuteurArticle({ vue, className }) {
   return (
     <div className={className}>
-      <Avatar taille="m" photoUrl={vue.photoUrl} initiales={vue.initiales} estConnecte={vue.estConnecte} />
+      <Avatar taille="m" photoUrl={vue.photoUrl} initiales={vue.initiales} />
       <p>
         <strong>
           {vue.auteurLien ? <Link href={vue.auteurLien}>{vue.auteurNom}</Link> : vue.auteurNom}
@@ -21,6 +22,7 @@ function AuteurArticle({ vue, className }) {
           <time dateTime={vue.dateIso}>{vue.dateTexte}</time>
         </span>
       </p>
+      {vue.auteurLien && <BoutonCertifie href={vue.auteurLien} />}
     </div>
   );
 }
@@ -47,23 +49,13 @@ function UnePrincipale({ vue }) {
   return (
     <article className="une-principale">
       <div className="une-en-tete">
-        {/* Toujours afficher le bouton indicateur en ligne/ hors ligne */}
-        {vue.enLigne ? (
-          <button className="btn-indicateur pdp pdp-xs pdp-rounde pdp-bg-success" aria-label="Journaliste en ligne">
-            En ligne
-          </button>
-        ) : (
-          <button className="btn-indicateur pdp pdp-xs pdp-rounde pdp-bg-danger" aria-label="Journaliste hors ligne">
-            Hors ligne
-          </button>
-        )}
-        {/* Profil de l'auteur dans un avatar circulaire */}
+        {/* Profil de l'auteur dans un avatar circulaire + bouton certifié */}
         <Avatar
           taille="m"
           photoUrl={vue.photoUrl ?? ''}
           initiales={vue.initiales ?? '?'}
-          estConnecte={vue.estConnecte}
         />
+        {vue.auteurLien && <BoutonCertifie href={vue.auteurLien} />}
       </div>
 
       <Link

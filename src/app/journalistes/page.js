@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Avatar from '../../components/Avatar';
+import BoutonCertifie from '../../components/BoutonCertifie';
 import { creerClientPublic } from '../../lib/supabase/public';
 import {
   normaliser,
@@ -115,6 +116,7 @@ export default async function Journalistes({ searchParams }) {
                 <h2>
                   <Link href={lienJournaliste(j)}>{nomComplet(j)}</Link>
                 </h2>
+                <BoutonCertifie href={lienJournaliste(j)} />
                 {j.media && <p className="fiche-media">{j.media}</p>}
                 {lieu(j) && <p className="fiche-lieu">{lieu(j)}</p>}
                 {j.bio && <p className="fiche-bio">{extrait(j.bio)}</p>}

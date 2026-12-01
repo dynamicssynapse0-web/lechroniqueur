@@ -26,33 +26,3 @@ span.pdp img {
 .pdp-l { width: 64px; height: 64px; font-size: 1.3rem; border-width: 3px; }
 .pdp-xl { width: 96px; height: 96px; font-size: 1.9rem; border-width: 4px; }
 
-/* Couleurs d'indicateur en ligne/ hors ligne */
-.pdp-bg-success {
-  --rouge: #22c55e; /* vert */
-}
-.pdp-bg-danger {
-  --rouge: #ef4444; /* rouge */
-}
-.pdp-rounde {
-  width: 20px;
-  height: 20px;
-  font-size: 0.65rem;
-}
-
-/* Indicateur de connexion (petit point en dessous de l'avatar) */
-.indicateur-connexion {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-left: 4px;
-  border-radius: 50%;
-  transition: background-color 0.3s ease;
-}
-.indicateur-connecte {
-  background-color: #22c55e; /* vert */
-  box-shadow: 0 0 2px rgba(34, 197, 94, 0.5);
-}
-.indicateur-deconnecte {
-  background-color: #ef4444; /* rouge */
-  box-shadow: 0 0 2px rgba(239, 68, 68, 0.5);
-}

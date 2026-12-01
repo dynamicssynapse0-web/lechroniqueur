@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Avatar from './Avatar';
+import BoutonCertifie from './BoutonCertifie';
 import { urlImage, urlImageProxy } from '../lib/images';
 import { auteurAffichage } from '../lib/journalistes';
 import { formaterDate } from '../lib/format';
@@ -33,7 +34,7 @@ export default function CarteArticle({
         {article.resume && <p className="carte-resume">{article.resume}</p>}
         <div className="carte-meta">
           {!sansAuteur && (
-            <Avatar taille="s" photoUrl={auteur.photoUrl} initiales={auteur.initiales} estConnecte={true} />
+            <Avatar taille="s" photoUrl={auteur.photoUrl} initiales={auteur.initiales} />
           )}
           <p>
             {!sansAuteur && (
@@ -48,6 +49,7 @@ export default function CarteArticle({
             )}
             <time dateTime={article.publie_le}>{formaterDate(article.publie_le)}</time>
           </p>
+          {!sansAuteur && auteur.lien && <BoutonCertifie href={auteur.lien} />}
         </div>
       </div>
     </article>
