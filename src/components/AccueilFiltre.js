@@ -57,15 +57,13 @@ function UnePrincipale({ vue }) {
             Hors ligne
           </button>
         )}
-        {/* Photo de l'auteur en option */}
-        {vue.photoUrl && (
-          <img
-            src={vue.photoUrl}
-            alt={vue.titre}
-            className="photo-journaliste-une"
-            loading="lazy"
-          />
-        )}
+        {/* Profil de l'auteur dans un avatar circulaire */}
+        <Avatar
+          taille="m"
+          photoUrl={vue.photoUrl ?? ''}
+          initiales={vue.initiales ?? '?'}
+          estConnecte={vue.estConnecte}
+        />
       </div>
 
       <Link
