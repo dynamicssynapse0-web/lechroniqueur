@@ -17,21 +17,25 @@ export default function CarteArticle({
   const j = article.auteur;
   const auteur = auteurAffichage(j);
   const lien = `/article/${article.slug}`;
+  const imageAvecResume = Boolean(image && article.resume);
 
   return (
     <article className={grande ? 'carte-article grande' : 'carte-article'}>
-      <Link href={lien} className="carte-image" tabIndex={-1} aria-hidden="true">
-        {image && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt="" loading={grande ? 'eager' : 'lazy'} decoding="async" />
-        )}
-      </Link>
+      <div className={imageAvecResume ? 'carte-image carte-image-resume' : 'carte-image'}>
+        <Link href={lien} className="carte-image-lien" tabIndex={-1} aria-hidden="true">
+          {image && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={image} alt="" loading={grande ? 'eager' : 'lazy'} decoding="async" />
+          )}
+        </Link>
+        {imageAvecResume && <p className="carte-resume-overlay">{article.resume}</p>}
+      </div>
       <div className="carte-corps">
         {article.categorie && <p className="etiquette-rubrique">{article.categorie}</p>}
         <Titre>
           <Link href={lien}>{article.titre}</Link>
         </Titre>
-        {article.resume && <p className="carte-resume">{article.resume}</p>}
+        {!image && article.resume && <p className="carte-resume">{article.resume}</p>}
         <div className="carte-meta">
           {!sansAuteur && (
             <Avatar taille="s" photoUrl={auteur.photoUrl} initiales={auteur.initiales} />
