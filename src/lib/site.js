@@ -22,7 +22,7 @@ export const SITE_INFOS = {
   dureeRefus: '3 mois',
   droitApplicable: 'Droit camerounais et tribunaux compétents de Douala',
 
-  miseAJour: '22 novembre 2026',
+  miseAJour: '3 décembre 2026',
 };
 
 // Vrai tant qu'il reste un texte « À COMPLÉTER » dans les informations.

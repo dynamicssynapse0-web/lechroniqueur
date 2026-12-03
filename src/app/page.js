@@ -4,6 +4,7 @@ import { urlImage, urlImageProxy } from '../lib/images';
 import { rubriquesDepuisArticles } from '../lib/rubriques';
 import { formaterDate } from '../lib/format';
 import { auteurAffichage, normaliser } from '../lib/journalistes';
+import { lireVideosPubliees } from '../lib/videos';
 
 export const revalidate = 60;
 
@@ -35,9 +36,12 @@ function versVue(a) {
 }
 
 export default async function Accueil() {
-  const articles = await lireArticlesPublies({ limite: LIMITE_ARTICLES });
+  const [articles, videos] = await Promise.all([
+    lireArticlesPublies({ limite: LIMITE_ARTICLES }),
+    lireVideosPubliees({ limite: 12 }),
+  ]);
   const vues = articles.map(versVue);
-  const rubriques = rubriquesDepuisArticles(articles);
+  const rubriques = rubriquesDepuisArticles([...articles, ...videos]);
 
   return (
     <section id="articles" className="accueil">
@@ -49,10 +53,10 @@ export default async function Accueil() {
         </p>
       </header>
 
-      {vues.length === 0 ? (
+      {vues.length === 0 && videos.length === 0 ? (
         <p className="vide">Aucun article n’est publié pour le moment.</p>
       ) : (
-        <AccueilFiltre articles={vues} rubriques={rubriques} />
+        <AccueilFiltre articles={vues} rubriques={rubriques} videos={videos} />
       )}
     </section>
   );

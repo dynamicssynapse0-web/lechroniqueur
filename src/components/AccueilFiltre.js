@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Avatar from './Avatar';
 import BoutonCertifie from './BoutonCertifie';
 import CarteArticle from './CarteArticle';
+import CarteVideo from './CarteVideo';
 import { normaliser } from '../lib/journalistes';
 
 const ARTICLES_PAR_LOT = 6;
@@ -103,7 +104,7 @@ function CarteLaterale({ vue }) {
   );
 }
 
-export default function AccueilFiltre({ articles, rubriques = [] }) {
+export default function AccueilFiltre({ articles, rubriques = [], videos = [] }) {
   const [recherche, setRecherche] = useState('');
   const [rubrique, setRubrique] = useState('');
   const [nbAffiches, setNbAffiches] = useState(ARTICLES_PAR_LOT);
@@ -116,8 +117,13 @@ export default function AccueilFiltre({ articles, rubriques = [] }) {
         parRubrique.set(article.categorie, (parRubrique.get(article.categorie) ?? 0) + 1);
       }
     }
+    for (const video of videos) {
+      if (video.categorie) {
+        parRubrique.set(video.categorie, (parRubrique.get(video.categorie) ?? 0) + 1);
+      }
+    }
     return parRubrique;
-  }, [articles]);
+  }, [articles, videos]);
 
   const mots = normaliser(recherche).split(' ').filter(Boolean);
   const actif = mots.length > 0 || rubrique !== '';
@@ -125,6 +131,14 @@ export default function AccueilFiltre({ articles, rubriques = [] }) {
   const visibles = articles.filter((a) => {
     if (rubrique && a.categorie !== rubrique) return false;
     return mots.every((mot) => a.recherche.includes(mot));
+  });
+
+  const videosVisibles = videos.filter((v) => {
+    if (rubrique && v.categorie !== rubrique) return false;
+    const rechercheVideo = normaliser(
+      [v.titre, v.categorie, v.commentaire, v.video_url, v.provider].join(' ')
+    );
+    return mots.every((mot) => rechercheVideo.includes(mot));
   });
 
   function reinitialiser() {
@@ -199,7 +213,7 @@ export default function AccueilFiltre({ articles, rubriques = [] }) {
             onClick={() => choisirRubrique('')}
           >
             Tout
-            <span className="pilule-compte">{articles.length}</span>
+            <span className="pilule-compte">{articles.length + videos.length}</span>
           </button>
           {rubriques.map((r) => (
             <button
@@ -237,7 +251,7 @@ export default function AccueilFiltre({ articles, rubriques = [] }) {
         )}
       </div>
 
-      {visibles.length === 0 ? (
+      {visibles.length === 0 && videosVisibles.length === 0 ? (
         <div className="vide-articles">
           <p className="vide-articles-titre">Aucun article ne correspond à votre recherche.</p>
           <p>Essayez un autre mot-clé ou choisissez une autre rubrique.</p>
@@ -247,30 +261,32 @@ export default function AccueilFiltre({ articles, rubriques = [] }) {
         </div>
       ) : (
         <>
-          <section className="une-colonne" aria-labelledby="titre-une">
-            <h2 id="titre-une" className="titre-section titre-colonne">
-              {titrePrincipal}
-            </h2>
+          {visibles.length > 0 && (
+            <section className="une-colonne" aria-labelledby="titre-une">
+              <h2 id="titre-une" className="titre-section titre-colonne">
+                {titrePrincipal}
+              </h2>
 
-            {visibles.length === 1 ? (
-              <div className="carte-unique">
-                <CarteArticle article={une} grande />
-              </div>
-            ) : (
-              <div className="une-editoriale">
-                <UnePrincipale vue={une} />
-
-                <div className="une-laterale">
-                  <h3 className="sous-titre-colonne">À découvrir aussi</h3>
-                  <ul className="une-liste">
-                    {laterales.map((a) => (
-                      <CarteLaterale key={a.id} vue={a} />
-                    ))}
-                  </ul>
+              {visibles.length === 1 ? (
+                <div className="carte-unique">
+                  <CarteArticle article={une} grande />
                 </div>
-              </div>
-            )}
-          </section>
+              ) : (
+                <div className="une-editoriale">
+                  <UnePrincipale vue={une} />
+
+                  <div className="une-laterale">
+                    <h3 className="sous-titre-colonne">À découvrir aussi</h3>
+                    <ul className="une-liste">
+                      {laterales.map((a) => (
+                        <CarteLaterale key={a.id} vue={a} />
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
 
           {reste.length > 0 && (
             <section className="fil-publications" aria-labelledby="titre-fil">
@@ -306,6 +322,21 @@ export default function AccueilFiltre({ articles, rubriques = [] }) {
             </section>
           )}
         </>
+      )}
+
+      {videosVisibles.length > 0 && (
+        <section className="fil-publications videos-a-la-demande" aria-labelledby="titre-videos">
+          <div className="entete-section">
+            <h2 id="titre-videos" className="titre-section titre-colonne">Vidéos à la demande</h2>
+            <p className="entete-section-note">Lecteur intégré au clic, hébergeur externe</p>
+          </div>
+
+          <div className="videos-grille">
+            {videosVisibles.map((v) => (
+              <CarteVideo key={v.id} video={v} />
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

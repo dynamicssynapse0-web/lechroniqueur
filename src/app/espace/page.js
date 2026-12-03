@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import SupprimerArticle from '../../components/SupprimerArticle';
 import { exigerAuteurActif } from '../../lib/auteur';
+import '../../components/video.css';
 
 export const metadata = {
   title: 'Mes articles',
@@ -24,6 +25,12 @@ export default async function MesArticles() {
 
   return (
     <section>
+      <nav className="onglets-espace" aria-label="Mon espace">
+        <Link href="/espace" aria-current="page">Mes articles</Link>
+        <Link href="/espace/videos">Vidéos à la demande</Link>
+        <Link href="/espace/profil">Mon profil</Link>
+      </nav>
+
       <h1>Mes articles</h1>
       <p className="intro-page">
         Bonjour {auteur.nom}. Retrouvez ici vos brouillons et vos articles publiés.
@@ -35,6 +42,9 @@ export default async function MesArticles() {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '16px' }}>
         <Link href="/espace/nouvel-article" className="btn-principal btn-lien">
           Écrire un nouvel article
+        </Link>
+        <Link href="/espace/videos/nouvelle" className="btn-secondaire btn-lien-pdf">
+          Publier une vidéo
         </Link>
         <Link href="/espace/profil" className="btn-secondaire btn-lien-pdf">
           Modifier mon profil

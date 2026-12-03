@@ -47,6 +47,12 @@ export default function Confidentialite() {
         leurs images de couverture.
       </p>
       <p>
+        <strong>Vidéos à la demande :</strong> titre, catégorie, commentaire, lien https vers
+        YouTube/Facebook/Vimeo/autre hébergeur, fournisseur détecté, statut brouillon/publié,
+        dates et identifiant de l’auteur. Le fichier vidéo reste chez l’hébergeur externe ;
+        une vidéo publiée devient visible publiquement.
+      </p>
+      <p>
         <strong>Données techniques :</strong> un cookie de connexion, et, comme sur tout site,
         des journaux techniques conservés par l’hébergeur (adresse IP, date et page
         consultée) pour la sécurité et le bon fonctionnement du service.
@@ -82,8 +88,10 @@ export default function Confidentialite() {
         Les données privées ne sont consultées que par l’équipe {I.nom}, pour vérifier votre
         statut et gérer le service. Nous faisons appel à des prestataires techniques : Supabase
         (base de données, authentification et stockage des fichiers), Resend (emails de décision),
-        Meta WhatsApp (messages de décision) et l’hébergeur du site.
-        Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires.
+        Meta WhatsApp (messages de décision) et l’hébergeur du site. Lorsqu’une vidéo intégrée
+        est ouverte, YouTube, Facebook, Vimeo ou l’hébergeur indiqué peut traiter des données
+        techniques selon ses propres conditions. Nous ne vendons pas vos données et ne les
+        utilisons pas à des fins publicitaires.
       </p>
       <p>Vos données sont stockées dans la région suivante : {I.regionDonnees}.</p>
 
@@ -110,8 +118,15 @@ export default function Confidentialite() {
       <h2>Cookies</h2>
       <p>
         {I.nom} n’utilise que les cookies indispensables à la connexion à votre espace. Aucun cookie
-        publicitaire ni outil de mesure d’audience n’est utilisé pour le moment. Si cela change,
-        cette page sera mise à jour et votre accord sera demandé.
+        publicitaire ni outil de mesure d’audience n’est utilisé pour le moment.
+      </p>
+      <p>
+        Pour les <strong>vidéos à la demande</strong>, aucun lecteur tiers n’est chargé avant votre
+        action. En ouvrant une vidéo YouTube, Facebook ou Vimeo intégrée, le prestataire concerné
+        peut recevoir votre adresse IP, des données techniques et déposer des cookies ou stockages
+        similaires. Un lien externe « Ouvrir sur… » reste disponible. Consultez la politique du
+        prestataire. Selon votre juridiction et le contexte, un consentement supplémentaire peut
+        être requis avant chargement.
       </p>
 
       <h2>Sécurité</h2>
