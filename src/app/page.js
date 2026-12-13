@@ -6,7 +6,7 @@ import { formaterDate } from '../lib/format';
 import { auteurAffichage, normaliser } from '../lib/journalistes';
 import { lireVideosPubliees } from '../lib/videos';
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 export const metadata = {
   alternates: { canonical: '/' },
