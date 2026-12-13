@@ -1,6 +1,7 @@
 -- Publier une vidéo à la demande
 -- Titre + catégorie + commentaire + lien externe (YouTube, Facebook, Vimeo ou autre).
 -- Tous les champs sont suffixés par _chroniqueur.
+-- Ce fichier est idempotent : il peut être relancé sans erreur.
 
 create table if not exists public.videos_chroniqueur (
   id_chroniqueur uuid primary key default gen_random_uuid(),
@@ -21,18 +22,22 @@ create index if not exists videos_chroniqueur_auteur_idx on public.videos_chroni
 
 alter table public.videos_chroniqueur enable row level security;
 
+drop policy if exists "videos_chroniqueur_publiees_visibles" on public.videos_chroniqueur;
 create policy "videos_chroniqueur_publiees_visibles"
   on public.videos_chroniqueur for select to anon, authenticated
   using (statut_chroniqueur = 'publie');
 
+drop policy if exists "journaliste_lit_ses_videos_chroniqueur" on public.videos_chroniqueur;
 create policy "journaliste_lit_ses_videos_chroniqueur"
   on public.videos_chroniqueur for select to authenticated
   using (auth.uid() = auteur_id_chroniqueur);
 
+drop policy if exists "admin_lit_toutes_videos_chroniqueur" on public.videos_chroniqueur;
 create policy "admin_lit_toutes_videos_chroniqueur"
   on public.videos_chroniqueur for select to authenticated
   using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
 
+drop policy if exists "journaliste_actif_cree_sa_video_chroniqueur" on public.videos_chroniqueur;
 create policy "journaliste_actif_cree_sa_video_chroniqueur"
   on public.videos_chroniqueur for insert to authenticated
   with check (
@@ -44,6 +49,7 @@ create policy "journaliste_actif_cree_sa_video_chroniqueur"
     )
   );
 
+drop policy if exists "journaliste_modifie_sa_video_chroniqueur" on public.videos_chroniqueur;
 create policy "journaliste_modifie_sa_video_chroniqueur"
   on public.videos_chroniqueur for update to authenticated
   using (auth.uid() = auteur_id_chroniqueur)
@@ -56,15 +62,18 @@ create policy "journaliste_modifie_sa_video_chroniqueur"
     )
   );
 
+drop policy if exists "admin_modifie_video_chroniqueur" on public.videos_chroniqueur;
 create policy "admin_modifie_video_chroniqueur"
   on public.videos_chroniqueur for update to authenticated
   using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
   with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
 
+drop policy if exists "journaliste_supprime_sa_video_chroniqueur" on public.videos_chroniqueur;
 create policy "journaliste_supprime_sa_video_chroniqueur"
   on public.videos_chroniqueur for delete to authenticated
   using (auth.uid() = auteur_id_chroniqueur);
 
+drop policy if exists "admin_supprime_video_chroniqueur" on public.videos_chroniqueur;
 create policy "admin_supprime_video_chroniqueur"
   on public.videos_chroniqueur for delete to authenticated
   using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
