@@ -1,4 +1,6 @@
 import { creerClientPublic } from './supabase/public';
+import { nomComplet, initiales } from './journalistes';
+import { urlPhoto } from './photos';
 
 const COLONNES_VIDEO =
   'id, auteur_id, titre, categorie, commentaire, video_url, provider, statut, publie_le, created_at, updated_at';
@@ -23,7 +25,7 @@ export async function lireVideosPubliees({ limite = 12 } = {}) {
     const auteurIds = [...new Set(videos.map((v) => v.auteur_id))];
     const { data: profils } = await supabase
       .from('profiles')
-      .select('id, nom, photo_url, media, lien')
+      .select('id, prenom, nom, photo_path, media, lien')
       .in('id', auteurIds);
 
     const profilsMap = new Map();
@@ -34,11 +36,11 @@ export async function lireVideosPubliees({ limite = 12 } = {}) {
       const p = profilsMap.get(v.auteur_id);
       return {
         ...v,
-        auteurNom: p?.nom || '',
+        auteurNom: p ? nomComplet(p) : 'Journaliste',
         auteurMedia: p?.media || '',
         auteurLien: p?.lien || '',
-        photoUrl: p?.photo_url || '',
-        initiales: p?.nom ? p.nom.split(' ').map((n) => n[0]).join('').toUpperCase() : '?',
+        photoUrl: p ? urlPhoto(p.photo_path) : '',
+        initiales: p ? initiales(p) : '?',
       };
     });
   } catch {
