@@ -3,14 +3,14 @@ import { nomComplet, initiales, lienJournaliste } from './journalistes';
 import { urlPhoto } from './photos';
 
 const COLONNES_VIDEO =
-  'id, auteur_id, titre, categorie, commentaire, video_url, provider, statut, publie_le, created_at, updated_at, profiles(prenom, nom, photo_path, media)';
+  'id, auteur_id, titre, categorie, commentaire, video_url, provider, statut, publie_le, created_at, updated_at';
 
 export async function lireVideosPubliees({ limite = 12 } = {}) {
   try {
     const supabase = creerClientPublic();
 
-    // Tentative avec join profiles (infos auteur)
-    let { data, error } = await supabase
+    // 1) Récupérer les vidéos publiées
+    const { data: videos, error } = await supabase
       .from('videos')
       .select(COLONNES_VIDEO)
       .eq('statut', 'publie')
@@ -18,31 +18,30 @@ export async function lireVideosPubliees({ limite = 12 } = {}) {
       .order('created_at', { ascending: false })
       .limit(limite);
 
-    if (error) {
-      // Fallback : requête sans join profiles si le join est bloqué
-      const { data: dataFallback, error: errorFallback } = await supabase
-        .from('videos')
-        .select('id, auteur_id, titre, categorie, commentaire, video_url, provider, statut, publie_le, created_at, updated_at')
-        .eq('statut', 'publie')
-        .order('publie_le', { ascending: false, nullsFirst: false })
-        .order('created_at', { ascending: false })
-        .limit(limite);
+    if (error) return [];
+    if (!videos || videos.length === 0) return [];
 
-      if (errorFallback) return [];
-      data = dataFallback ?? [];
-    }
+    // 2) Récupérer les auteurs depuis la table `journalistes` (comme pour les articles)
+    const auteurIds = [...new Set(videos.map((v) => v.auteur_id))];
+    const { data: journalistes } = await supabase
+      .from('journalistes')
+      .select('id, prenom, nom, photo_path, media')
+      .in('id', auteurIds);
 
-    return data?.map((v) => {
-      const p = v.profiles?.[0] || null;
+    const parId = Object.fromEntries((journalistes ?? []).map((j) => [j.id, j]));
+
+    // 3) Merger vidéos + infos auteur
+    return videos.map((v) => {
+      const j = parId[v.auteur_id];
       return {
         ...v,
-        auteurNom: p ? nomComplet(p) : 'Journaliste',
-        auteurMedia: p?.media || '',
-        auteurLien: p ? lienJournaliste(p) : null,
-        photoUrl: p ? urlPhoto(p.photo_path) : '',
-        initiales: p ? initiales(p) : '?',
+        auteurNom: j ? nomComplet(j) : 'Journaliste',
+        auteurMedia: j?.media || '',
+        auteurLien: j ? lienJournaliste(j) : null,
+        photoUrl: j ? urlPhoto(j.photo_path) : '',
+        initiales: j ? initiales(j) : '?',
       };
-    }) ?? [];
+    });
   } catch {
     return [];
   }
