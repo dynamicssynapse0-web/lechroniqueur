@@ -1,5 +1,5 @@
 import { creerClientPublic } from './supabase/public';
-import { nomComplet, initiales } from './journalistes';
+import { nomComplet, initiales, lienJournaliste } from './journalistes';
 import { urlPhoto } from './photos';
 
 const COLONNES_VIDEO =
@@ -25,7 +25,7 @@ export async function lireVideosPubliees({ limite = 12 } = {}) {
     const auteurIds = [...new Set(videos.map((v) => v.auteur_id))];
     const { data: profils } = await supabase
       .from('profiles')
-      .select('id, prenom, nom, photo_path, media, lien')
+      .select('id, prenom, nom, photo_path, media')
       .in('id', auteurIds);
 
     const profilsMap = new Map();
@@ -38,7 +38,7 @@ export async function lireVideosPubliees({ limite = 12 } = {}) {
         ...v,
         auteurNom: p ? nomComplet(p) : 'Journaliste',
         auteurMedia: p?.media || '',
-        auteurLien: p?.lien || '',
+        auteurLien: p ? lienJournaliste(p) : null,
         photoUrl: p ? urlPhoto(p.photo_path) : '',
         initiales: p ? initiales(p) : '?',
       };
