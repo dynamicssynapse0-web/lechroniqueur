@@ -1,12 +1,14 @@
 import { creerClientPublic } from './supabase/public';
 
 const COLONNES_VIDEO =
-  'id, auteur_id, titre, categorie, commentaire, video_url, provider, statut, publie_le, created_at, updated_at, profiles(nom, photo_url, media, lien)';
+  'id, auteur_id, titre, categorie, commentaire, video_url, provider, statut, publie_le, created_at, updated_at';
 
 export async function lireVideosPubliees({ limite = 12 } = {}) {
   try {
     const supabase = creerClientPublic();
-    const { data, error } = await supabase
+
+    // 1) Récupérer les vidéos publiées
+    const { data: videos, error } = await supabase
       .from('videos')
       .select(COLONNES_VIDEO)
       .eq('statut', 'publie')
@@ -15,16 +17,30 @@ export async function lireVideosPubliees({ limite = 12 } = {}) {
       .limit(limite);
 
     if (error) return [];
-    return data?.map((v) => ({
-      ...v,
-      auteurNom: v.profiles?.nom || '',
-      auteurMedia: v.profiles?.media || '',
-      auteurLien: v.profiles?.lien || '',
-      photoUrl: v.profiles?.photo_url || '',
-      initiales: v.profiles?.nom
-        ? v.profiles.nom.split(' ').map((n) => n[0]).join('').toUpperCase()
-        : '?',
-    })) ?? [];
+    if (!videos || videos.length === 0) return [];
+
+    // 2) Récupérer les profils des auteurs distincts (requête simple, pas de join)
+    const auteurIds = [...new Set(videos.map((v) => v.auteur_id))];
+    const { data: profils } = await supabase
+      .from('profiles')
+      .select('id, nom, photo_url, media, lien')
+      .in('id', auteurIds);
+
+    const profilsMap = new Map();
+    (profils ?? []).forEach((p) => profilsMap.set(p.id, p));
+
+    // 3) Merger vidéos + infos auteur
+    return videos.map((v) => {
+      const p = profilsMap.get(v.auteur_id);
+      return {
+        ...v,
+        auteurNom: p?.nom || '',
+        auteurMedia: p?.media || '',
+        auteurLien: p?.lien || '',
+        photoUrl: p?.photo_url || '',
+        initiales: p?.nom ? p.nom.split(' ').map((n) => n[0]).join('').toUpperCase() : '?',
+      };
+    });
   } catch {
     return [];
   }
