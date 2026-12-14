@@ -14,9 +14,14 @@ export async function lireVideosPubliees({ limite = 12 } = {}) {
       .order('created_at_chroniqueur', { ascending: false })
       .limit(limite);
 
-    if (error) return [];
+    if (error) {
+      console.error('[VIDEOS] Erreur Supabase:', error);
+      return [];
+    }
+    console.log('[VIDEOS] Données reçues:', data);
     return data ?? [];
-  } catch {
+  } catch (err) {
+    console.error('[VIDEOS] Exception:', err);
     return [];
   }
 }
