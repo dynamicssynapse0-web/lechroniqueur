@@ -3,14 +3,12 @@ import { nomComplet, initiales, lienJournaliste } from './journalistes';
 import { urlPhoto } from './photos';
 
 const COLONNES_VIDEO =
-  'id, auteur_id, titre, categorie, commentaire, video_url, provider, statut, publie_le, created_at, updated_at';
+  'id, auteur_id, titre, categorie, commentaire, video_url, provider, statut, publie_le, created_at, updated_at, profiles(prenom, nom, photo_path, media)';
 
 export async function lireVideosPubliees({ limite = 12 } = {}) {
   try {
     const supabase = creerClientPublic();
-
-    // 1) Récupérer les vidéos publiées
-    const { data: videos, error } = await supabase
+    const { data, error } = await supabase
       .from('videos')
       .select(COLONNES_VIDEO)
       .eq('statut', 'publie')
@@ -19,21 +17,8 @@ export async function lireVideosPubliees({ limite = 12 } = {}) {
       .limit(limite);
 
     if (error) return [];
-    if (!videos || videos.length === 0) return [];
-
-    // 2) Récupérer les profils des auteurs distincts (requête simple, pas de join)
-    const auteurIds = [...new Set(videos.map((v) => v.auteur_id))];
-    const { data: profils } = await supabase
-      .from('profiles')
-      .select('id, prenom, nom, photo_path, media')
-      .in('id', auteurIds);
-
-    const profilsMap = new Map();
-    (profils ?? []).forEach((p) => profilsMap.set(p.id, p));
-
-    // 3) Merger vidéos + infos auteur
-    return videos.map((v) => {
-      const p = profilsMap.get(v.auteur_id);
+    return data?.map((v) => {
+      const p = v.profiles?.[0] || null;
       return {
         ...v,
         auteurNom: p ? nomComplet(p) : 'Journaliste',
@@ -42,7 +27,7 @@ export async function lireVideosPubliees({ limite = 12 } = {}) {
         photoUrl: p ? urlPhoto(p.photo_path) : '',
         initiales: p ? initiales(p) : '?',
       };
-    });
+    }) ?? [];
   } catch {
     return [];
   }
