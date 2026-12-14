@@ -794,12 +794,25 @@ dialog.zoom img { display: block; width: 100%; margin-bottom: 14px; border-radiu
   font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(1.2rem, 3vw, 1.6rem);
   color: var(--nuit);
+  /* État par défaut : caché, hors de la zone visible */
+  transform: translateY(100%);
+  opacity: 0;
+  visibility: hidden;
   animation: defiler 12s infinite;
+}
+.accueil-defilement-item:nth-child(1) {
+  /* Le premier est visible dès le départ */
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  animation-delay: 0s;
 }
 .accueil-defilement-item:nth-child(2) { animation-delay: 4s; }
 .accueil-defilement-item:nth-child(3) { animation-delay: 8s; }
 
 @keyframes defiler {
-  0%, 30%   { transform: translateY(0); opacity: 1; }
-  33%, 100% { transform: translateY(-1.2em); opacity: 0; }
+  0%   { transform: translateY(0); opacity: 1; visibility: visible; }
+  28%  { transform: translateY(0); opacity: 1; visibility: visible; }
+  33%  { transform: translateY(-100%); opacity: 0; visibility: hidden; }
+  100% { transform: translateY(-100%); opacity: 0; visibility: hidden; }
 }
