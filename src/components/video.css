@@ -80,6 +80,50 @@
 .btn-video-voir:hover { background: var(--rouge); color: #fff; }
 .btn-video-voir:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
 
+/* Vignette YouTube avec bouton play */
+.video-voir {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.video-vignette {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.95);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.video-voir:hover .video-vignette {
+  filter: brightness(0.8);
+  transform: scale(1.02);
+}
+
+.video-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.video-voir:hover .video-play {
+  opacity: 1;
+}
+
 .video-modal-fond {
   position: fixed;
   inset: 0;
