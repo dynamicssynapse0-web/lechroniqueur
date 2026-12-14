@@ -8,7 +8,9 @@ const COLONNES_VIDEO =
 export async function lireVideosPubliees({ limite = 12 } = {}) {
   try {
     const supabase = creerClientPublic();
-    const { data, error } = await supabase
+
+    // Tentative avec join profiles (infos auteur)
+    let { data, error } = await supabase
       .from('videos')
       .select(COLONNES_VIDEO)
       .eq('statut', 'publie')
@@ -16,7 +18,20 @@ export async function lireVideosPubliees({ limite = 12 } = {}) {
       .order('created_at', { ascending: false })
       .limit(limite);
 
-    if (error) return [];
+    if (error) {
+      // Fallback : requête sans join profiles si le join est bloqué
+      const { data: dataFallback, error: errorFallback } = await supabase
+        .from('videos')
+        .select('id, auteur_id, titre, categorie, commentaire, video_url, provider, statut, publie_le, created_at, updated_at')
+        .eq('statut', 'publie')
+        .order('publie_le', { ascending: false, nullsFirst: false })
+        .order('created_at', { ascending: false })
+        .limit(limite);
+
+      if (errorFallback) return [];
+      data = dataFallback ?? [];
+    }
+
     return data?.map((v) => {
       const p = v.profiles?.[0] || null;
       return {
