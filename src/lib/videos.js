@@ -1,18 +1,22 @@
-// SIMULATION TEMPORAIRE — retourne ta vidéo en dur pour tester l'affichage
+import { creerClientPublic } from './supabase/public';
+
+const COLONNES_VIDEO =
+  'id_chroniqueur as id, auteur_id_chroniqueur as auteur_id, titre_chroniqueur as titre, categorie_chroniqueur as categorie, commentaire_chroniqueur as commentaire, video_url_chroniqueur as video_url, provider_chroniqueur as provider, statut_chroniqueur as statut, publie_le_chroniqueur as publie_le, created_at_chroniqueur as created_at, updated_at_chroniqueur as updated_at';
+
 export async function lireVideosPubliees({ limite = 12 } = {}) {
-  return [
-    {
-      id: '054a53cb-54d6-4764-bae0-9ceed9ec77b9',
-      auteur_id: 'de65fd47-3bcc-4fa2-b338-ad8e03683aae',
-      titre: 'Titre de la vidéo',
-      categorie: 'Société',
-      commentaire: 'Quelques phrases expliquant la vidéo. Source : ... Droits de diffusion : ...',
-      video_url: 'https://www.youtube.com/watch?v=exemple',
-      provider: 'youtube',
-      statut: 'publie',
-      publie_le: '2026-12-13 23:41:07.832189+00',
-      created_at: '2026-12-13 23:41:07.832189+00',
-      updated_at: '2026-12-13 23:41:07.832189+00'
-    }
-  ];
+  try {
+    const supabase = creerClientPublic();
+    const { data, error } = await supabase
+      .from('videos_chroniqueur')
+      .select(COLONNES_VIDEO)
+      .eq('statut_chroniqueur', 'publie')
+      .order('publie_le_chroniqueur', { ascending: false, nullsFirst: false })
+      .order('created_at_chroniqueur', { ascending: false })
+      .limit(limite);
+
+    if (error) return [];
+    return data ?? [];
+  } catch {
+    return [];
+  }
 }
