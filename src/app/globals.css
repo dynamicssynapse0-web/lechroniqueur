@@ -784,9 +784,12 @@ dialog.zoom img { display: block; width: 100%; margin-bottom: 14px; border-radiu
 
 /* Défilement vertical des textes sous le titre accueil */
 .accueil-defilement {
-  margin: 8px 0 0;
-  font-size: 0.95rem;
-  font-style: italic;
-  color: #50607f;
+  margin: 4px 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  line-height: 1.15;
+  color: var(--nuit);
+  font-style: normal;
+  font-weight: 400;
   transition: opacity 0.5s ease;
 }
