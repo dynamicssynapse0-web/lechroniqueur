@@ -160,3 +160,29 @@
 .video-cadre iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-externe, .video-externe-lien { margin: 12px 0; }
 .video-modal-commentaire { margin: 12px 0 0; color: #3a4768; }
+
+/* Auteur carte vidéo (comme les articles) */
+.carte-video-auteur {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.carte-video-auteur-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.carte-video-auteur-nom {
+  font-weight: 700;
+  color: var(--nuit);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.carte-video-auteur-nom:hover {
+  text-decoration: underline;
+}
+.carte-video-auteur-media {
+  font-size: 0.8rem;
+  color: #50607f;
+}

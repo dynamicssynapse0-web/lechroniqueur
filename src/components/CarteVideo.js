@@ -1,4 +1,7 @@
+import Link from 'next/link';
 import { construireEmbedVideo } from '../lib/video-url';
+import Avatar from './Avatar';
+import BoutonCertifie from './BoutonCertifie';
 import './video.css';
 
 function extraireIdYoutube(url) {
@@ -20,9 +23,32 @@ export default function CarteVideo({ video }) {
 
   return (
     <article className="carte-video">
+      {/* Auteur comme les articles */}
+      <div className="carte-video-auteur">
+        <Avatar
+          taille="m"
+          photoUrl={video.photoUrl ?? ''}
+          initiales={video.initiales ?? '?'}
+        />
+        <div className="carte-video-auteur-info">
+          {video.auteurLien ? (
+            <Link href={video.auteurLien} className="carte-video-auteur-nom">
+              {video.auteurNom}
+            </Link>
+          ) : (
+            <span className="carte-video-auteur-nom">{video.auteurNom}</span>
+          )}
+          <span className="carte-video-auteur-media">
+            {video.auteurMedia ? `${video.auteurMedia} · ` : ''}
+          </span>
+          {video.auteurLien && <BoutonCertifie href={video.auteurLien} />}
+        </div>
+      </div>
+
       <p className="etiquette-rubrique">{video.categorie}</p>
       <h3 className="carte-video-titre">{video.titre}</h3>
       {video.commentaire && <p className="carte-video-commentaire">{video.commentaire}</p>}
+
       {vignette ? (
         <a
           href={externalUrl}

@@ -1,7 +1,7 @@
 import { creerClientPublic } from './supabase/public';
 
 const COLONNES_VIDEO =
-  'id, auteur_id, titre, categorie, commentaire, video_url, provider, statut, publie_le, created_at, updated_at';
+  'id, auteur_id, titre, categorie, commentaire, video_url, provider, statut, publie_le, created_at, updated_at, profiles(nom, photo_path, media, lien)';
 
 export async function lireVideosPubliees({ limite = 12 } = {}) {
   try {
@@ -15,7 +15,16 @@ export async function lireVideosPubliees({ limite = 12 } = {}) {
       .limit(limite);
 
     if (error) return [];
-    return data ?? [];
+    return data?.map((v) => ({
+      ...v,
+      auteurNom: v.profiles?.nom || '',
+      auteurMedia: v.profiles?.media || '',
+      auteurLien: v.profiles?.lien || '',
+      photoUrl: v.profiles?.photo_path || '',
+      initiales: v.profiles?.nom
+        ? v.profiles.nom.split(' ').map((n) => n[0]).join('').toUpperCase()
+        : '?',
+    })) ?? [];
   } catch {
     return [];
   }
