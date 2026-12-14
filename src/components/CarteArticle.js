@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 import Avatar from './Avatar';
 import BoutonCertifie from './BoutonCertifie';
 import { urlImage, urlImageProxy } from '../lib/images';
@@ -18,9 +19,34 @@ export default function CarteArticle({
   const auteur = auteurAffichage(j);
   const lien = `/article/${article.slug}`;
   const imageAvecResume = Boolean(image && article.resume);
+  const carteRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = carteRef.current;
+    if (!el) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <article className={grande ? 'carte-article grande' : 'carte-article'}>
+    <article
+      ref={carteRef}
+      className={
+        grande ? 'carte-article grande' : 'carte-article'
+      } + (isVisible ? ' is-visible' : '')
+    >
       <div className={imageAvecResume ? 'carte-image carte-image-resume' : 'carte-image'}>
         <Link href={lien} className="carte-image-lien" tabIndex={-1} aria-hidden="true">
           {image && (
