@@ -1,4 +1,5 @@
 import AccueilFiltre from '../components/AccueilFiltre';
+import DefilementTextes from '../components/DefilementTextes';
 import { lireArticlesPublies } from '../lib/publics';
 import { urlImage, urlImageProxy } from '../lib/images';
 import { rubriquesDepuisArticles } from '../lib/rubriques';
@@ -51,6 +52,7 @@ export default async function Accueil() {
         <p className="accueil-chapeau">
           Enquêtes, analyses et reportages de journalistes vérifiés, à découvrir dès maintenant.
         </p>
+        <DefilementTextes />
       </header>
 
       {vues.length === 0 && videos.length === 0 ? (

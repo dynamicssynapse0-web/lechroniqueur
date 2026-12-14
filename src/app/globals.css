@@ -781,3 +781,12 @@ dialog.zoom img { display: block; width: 100%; margin-bottom: 14px; border-radiu
 .ligne-article .badge { margin-left: 0; }
 .panneau .btn-lien-pdf { justify-content: center; }
 .erreur-panneau { padding: 12px 14px; background: #fff1f3; border-left: 4px solid var(--rouge); border-radius: 4px; font-size: 0.92rem; }
+
+/* Défilement vertical des textes sous le titre accueil */
+.accueil-defilement {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #50607f;
+  transition: opacity 0.5s ease;
+}
