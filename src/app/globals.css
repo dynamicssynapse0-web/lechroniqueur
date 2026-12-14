@@ -782,14 +782,24 @@ dialog.zoom img { display: block; width: 100%; margin-bottom: 14px; border-radiu
 .panneau .btn-lien-pdf { justify-content: center; }
 .erreur-panneau { padding: 12px 14px; background: #fff1f3; border-left: 4px solid var(--rouge); border-radius: 4px; font-size: 0.92rem; }
 
-/* Défilement vertical des textes sous le titre accueil */
-.accueil-defilement {
+/* Défilement vertical des textes sous le titre accueil (CSS pur) */
+.accueil-defilement-container {
+  overflow: hidden;
+  height: 2.2rem;
   margin: 4px 0 0;
+  line-height: 1.15;
+}
+.accueil-defilement-item {
+  display: block;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(1.2rem, 3vw, 1.6rem);
-  line-height: 1.15;
   color: var(--nuit);
-  font-style: normal;
-  font-weight: 400;
-  transition: opacity 0.5s ease;
+  animation: defiler 12s infinite;
+}
+.accueil-defilement-item:nth-child(2) { animation-delay: 4s; }
+.accueil-defilement-item:nth-child(3) { animation-delay: 8s; }
+
+@keyframes defiler {
+  0%, 30%   { transform: translateY(0); opacity: 1; }
+  33%, 100% { transform: translateY(-1.2em); opacity: 0; }
 }
