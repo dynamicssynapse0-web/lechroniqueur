@@ -11,6 +11,7 @@ const liens = [
   { href: '/', texte: 'Accueil' },
   { href: '/journalistes', texte: 'Journalistes' },
   { href: '/a-propos', texte: 'À propos' },
+  { href: '/nos-partenaires', texte: 'Nos partenaires' },
 ];
 
 const LIBELLES_STATUT = {
@@ -167,6 +168,7 @@ export default function Header() {
               <>
                 <Link href="/connexion">Se connecter</Link>
                 <Link href="/inscription" className="bouton">Devenir journaliste</Link>
+                <Link href="/devenir-partenaire" className="bouton">Devenir partenaire</Link>
               </>
             )}
           </div>

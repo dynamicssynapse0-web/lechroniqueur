@@ -51,6 +51,8 @@ export async function GET() {
     '/mentions-legales',
     '/confidentialite',
     '/conditions',
+    '/nos-partenaires',
+    '/devenir-partenaire',
   ].map((chemin) => entreeSitemap(chemin));
 
   const rubriques = RUBRIQUES.map((rubrique) =>

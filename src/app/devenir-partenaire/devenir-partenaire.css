@@ -1,0 +1,291 @@
+.devenir-partenaire {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.devenir-partenaire main {
+  flex: 1;
+}
+
+.hero {
+  background: #0b1733;
+  color: #fff;
+  padding: 4rem 0 3rem;
+}
+
+.hero-interne {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.chapeau {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+.conteneur {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.titre-section {
+  font-size: 1.5rem;
+  margin: 3rem 0 1.5rem;
+  color: #0b1733;
+}
+
+.grille-offres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.carte-offre {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  background: #fff;
+}
+
+.carte-offre h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: #0b1733;
+}
+
+.carte-offre p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.liste-autres {
+  list-style: disc inside;
+  padding-left: 0;
+  margin: 1rem 0 2rem;
+  color: #475569;
+}
+
+.liste-autres li {
+  margin-bottom: 0.5rem;
+}
+
+.note-editoriale {
+  background: #f8fafc;
+  border-left: 4px solid #0b1733;
+  padding: 1rem 1.5rem;
+  margin: 2rem 0;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.note-stats {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+.grille-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.carte-stat {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.chiffre {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0b1733;
+}
+
+.libelle {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+.note-localisation {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 3rem;
+}
+
+.grille-partenaires {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.carte-partenaire {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo-conteneur {
+  width: 120px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.logo-conteneur img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.logo-placeholder {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.desc-partenaire {
+  font-size: 0.8rem;
+  color: #64748b;
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+.aucun-partenaire {
+  text-align: center;
+  color: #64748b;
+  font-size: 1rem;
+  padding: 3rem 1rem;
+}
+
+.tableau-emplacements {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 3rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tableau-emplacements th,
+.tableau-emplacements td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tableau-emplacements th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #0b1733;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tableau-emplacements td {
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.tableau-emplacements tr:last-child td {
+  border-bottom: none;
+}
+
+.formulaire-partenariat {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.champ label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #0b1733;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.champ-texte {
+  flex-direction: column;
+}
+
+.champ-texte textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.btn-principal {
+  display: inline-block;
+  background: #0b1733;
+  color: #fff;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+.btn-principal:hover {
+  background: #15224d;
+}
+
+@media (max-width: 640px) {
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+  .grille-offres {
+    grid-template-columns: 1fr;
+  }
+  .grille-stats {
+    grid-template-columns: 1fr;
+  }
+}
