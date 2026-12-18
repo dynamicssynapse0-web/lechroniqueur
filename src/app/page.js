@@ -1,4 +1,5 @@
 import AccueilFiltre from '../components/AccueilFiltre';
+import Publicite from '../components/Publicite';
 import { lireArticlesPublies } from '../lib/publics';
 import { urlImage, urlImageProxy } from '../lib/images';
 import { rubriquesDepuisArticles } from '../lib/rubriques';
@@ -56,6 +57,8 @@ export default async function Accueil() {
           Enquêtes, analyses et reportages de journalistes vérifiés, à découvrir dès maintenant.
         </p>
       </header>
+
+      <Publicite emplacement="homepage" />
 
       {vues.length === 0 && videos.length === 0 ? (
         <p className="vide">Aucun article n’est publié pour le moment.</p>

@@ -252,3 +252,132 @@ export async function supprimerCampagne(formData) {
   revalidatePath('/admin/partenaires');
   return { ok: true };
 }
+
+/* ------------------------------------------------------------------ */
+/*  BANNIÈRES                                                         */
+/* ------------------------------------------------------------------ */
+
+export async function listerBannieres() {
+  const { supabase, erreur } = await verifierAdmin();
+  if (erreur) return { erreur };
+
+  const { data, error } = await supabase
+    .from('bannières')
+    .select('id, campagne_id, image_url, url_clic, texte_alt, date_debut, date_fin, actif, emplacement, campagnes(sponsor_id, sponsors(nom))')
+    .order('created_at', { ascending: false });
+
+  if (error) return { erreur: 'Impossible de charger les bannières.' };
+  return { bannieres: data ?? [] };
+}
+
+export async function creerBanniere(formData) {
+  const { supabase, erreur } = await verifierAdmin();
+  if (erreur) return { erreur };
+
+  const campagneId = String(formData.get('campagne_id') || '').trim();
+  const imageUrl = String(formData.get('image_url') || '').trim();
+  const urlClic = String(formData.get('url_clic') || '').trim() || null;
+  const texteAlt = String(formData.get('texte_alt') || '').trim() || null;
+  const dateDebut = String(formData.get('date_debut') || null);
+  const dateFin = String(formData.get('date_fin') || null);
+  const actif = String(formData.get('actif') || 'true') === 'true';
+  const emplacement = String(formData.get('emplacement') || 'homepage');
+
+  if (!campagneId) return { erreur: 'Campagne invalide.' };
+  if (!imageUrl) return { erreur: 'L’image de la bannière est obligatoire.' };
+
+  const { error } = await supabase.from('bannières').insert([
+    {
+      campagne_id: campagneId,
+      image_url: imageUrl,
+      url_clic: urlClic,
+      texte_alt: texteAlt,
+      date_debut: dateDebut || null,
+      date_fin: dateFin || null,
+      actif,
+      emplacement,
+      created_at: new Date().toISOString(),
+    },
+  ]);
+
+  if (error) return { erreur: 'Impossible d’enregistrer la bannière.' };
+
+  revalidatePath('/admin/partenaires');
+  revalidatePath('/');
+  return { ok: true };
+}
+
+export async function modifierBanniere(formData) {
+  const { supabase, erreur } = await verifierAdmin();
+  if (erreur) return { erreur };
+
+  const id = String(formData.get('id') || '').trim();
+  if (!UUID.test(id)) return { erreur: 'Bannière introuvable.' };
+
+  const campagneId = String(formData.get('campagne_id') || '').trim();
+  const imageUrl = String(formData.get('image_url') || '').trim();
+  const urlClic = String(formData.get('url_clic') || '').trim() || null;
+  const texteAlt = String(formData.get('texte_alt') || '').trim() || null;
+  const dateDebut = String(formData.get('date_debut') || null);
+  const dateFin = String(formData.get('date_fin') || null);
+  const actif = String(formData.get('actif') || 'true') === 'true';
+  const emplacement = String(formData.get('emplacement') || 'homepage');
+
+  if (!campagneId) return { erreur: 'Campagne invalide.' };
+  if (!imageUrl) return { erreur: 'L’image de la bannière est obligatoire.' };
+
+  const { error } = await supabase
+    .from('bannières')
+    .update({
+      campagne_id: campagneId,
+      image_url: imageUrl,
+      url_clic: urlClic,
+      texte_alt: texteAlt,
+      date_debut: dateDebut || null,
+      date_fin: dateFin || null,
+      actif,
+      emplacement,
+    })
+    .eq('id', id);
+
+  if (error) return { erreur: 'Impossible de modifier la bannière.' };
+
+  revalidatePath('/admin/partenaires');
+  revalidatePath('/');
+  return { ok: true };
+}
+
+export async function supprimerBanniere(formData) {
+  const { supabase, erreur } = await verifierAdmin();
+  if (erreur) return { erreur };
+
+  const id = String(formData.get('id') || '').trim();
+  if (!UUID.test(id)) return { erreur: 'Bannière introuvable.' };
+
+  const { error } = await supabase.from('bannières').delete().eq('id', id);
+  if (error) return { erreur: 'Impossible de supprimer la bannière.' };
+
+  revalidatePath('/admin/partenaires');
+  revalidatePath('/');
+  return { ok: true };
+}
+
+export async function activerDesactiverBanniere(formData) {
+  const { supabase, erreur } = await verifierAdmin();
+  if (erreur) return { erreur };
+
+  const id = String(formData.get('id') || '').trim();
+  const actif = String(formData.get('actif') || 'true') === 'true';
+  if (!UUID.test(id)) return { erreur: 'Bannière introuvable.' };
+
+  const { error } = await supabase
+    .from('bannières')
+    .update({ actif })
+    .eq('id', id);
+
+  if (error) return { erreur: 'Impossible de modifier la bannière.' };
+
+  revalidatePath('/admin/partenaires');
+  revalidatePath('/');
+  return { ok: true };
+}
