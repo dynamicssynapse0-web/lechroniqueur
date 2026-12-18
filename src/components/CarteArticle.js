@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Avatar from './Avatar';
@@ -43,9 +45,7 @@ export default function CarteArticle({
   return (
     <article
       ref={carteRef}
-      className={
-        grande ? 'carte-article grande' : 'carte-article'
-      } + (isVisible ? ' is-visible' : '')
+      className={`${grande ? 'carte-article grande' : 'carte-article'} ${isVisible ? 'is-visible' : ''}`}
     >
       <div className={imageAvecResume ? 'carte-image carte-image-resume' : 'carte-image'}>
         <Link href={lien} className="carte-image-lien" tabIndex={-1} aria-hidden="true">

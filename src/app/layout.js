@@ -15,9 +15,10 @@ export const metadata = {
   },
   description:
     'Lisez les articles de journalistes vérifiés et découvrez leur travail sur lechroniqueur.',
+  authors: [{ name: 'SIMO KAIGOM AUBIN', url: SITE_URL }],
   openGraph: {
     type: 'website',
-    siteName: 'lechroniqueur',
+    siteName: 'lechroniqueur — Site créé par SIMO KAIGOM AUBIN, expert en data science',
     locale: 'fr_FR',
     title: 'lechroniqueur : la plateforme des journalistes',
     description: 'Articles et annuaire de journalistes vérifiés.',
@@ -33,6 +34,24 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="fr">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'lechroniqueur',
+              url: SITE_URL,
+              founder: {
+                '@type': 'Person',
+                name: 'SIMO KAIGOM AUBIN',
+                jobTitle: 'Expert en data science',
+              },
+              description:
+                'Lisez les articles de journalistes vérifiés et découvrez leur travail sur lechroniqueur.',
+            }).replace(/</g, '\\u003c'),
+          }}
+        />
         <a href="#contenu" className="lien-evitement">Aller au contenu</a>
         <Header rubriques={rubriques} />
         <main id="contenu" className="conteneur contenu">

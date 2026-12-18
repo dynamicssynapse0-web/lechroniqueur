@@ -14,6 +14,7 @@ export default function Footer() {
         </ul>
       </nav>
       <p>© {new Date().getFullYear()} lechroniqueur, la plateforme des journalistes</p>
+      <p className="pied-createur">Site créé par SIMO KAIGOM AUBIN, expert en data science</p>
     </footer>
   );
 }
