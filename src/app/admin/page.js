@@ -70,6 +70,12 @@ export default async function Admin() {
       <Link href="/espace" className="btn-principal btn-lien">
         Publier / Gérer mes articles
       </Link>
+      <Link href="/admin/partenaires" className="btn-secondaire btn-lien-pdf">
+        Gérer les sponsors
+      </Link>
+      <Link href="/admin/demandes-partenariat" className="btn-secondaire btn-lien-pdf">
+        Voir les demandes de partenariat
+      </Link>
       {error ? (
         <p className="erreur" role="alert">
           Impossible de charger les demandes. Actualisez la page.
