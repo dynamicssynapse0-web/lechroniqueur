@@ -823,8 +823,10 @@ dialog.zoom img { display: block; width: 100%; margin-bottom: 14px; border-radiu
   margin: 0 0 16px;
 }
 .logo-simulation {
-  max-width: 220px;
-  height: auto;
+  width: 120px;
+  height: 120px;
   display: inline-block;
-  border-radius: 4px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--rouge);
 }
