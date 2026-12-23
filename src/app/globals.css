@@ -816,3 +816,15 @@ dialog.zoom img { display: block; width: 100%; margin-bottom: 14px; border-radiu
   33%  { transform: translateY(-100%); opacity: 0; visibility: hidden; }
   100% { transform: translateY(-100%); opacity: 0; visibility: hidden; }
 }
+
+/* Simulation logo au-dessus du titre accueil */
+.accueil-logo-simulation {
+  text-align: center;
+  margin: 0 0 16px;
+}
+.logo-simulation {
+  max-width: 220px;
+  height: auto;
+  display: inline-block;
+  border-radius: 4px;
+}

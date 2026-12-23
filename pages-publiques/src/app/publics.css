@@ -92,3 +92,15 @@
 @media (min-width: 960px) {
   .grille-articles { grid-template-columns: 1fr 1fr 1fr; }
 }
+
+/* Simulation logo au-dessus du titre accueil */
+.accueil-logo-simulation {
+  text-align: center;
+  margin: 0 0 16px;
+}
+.logo-simulation {
+  max-width: 220px;
+  height: auto;
+  display: inline-block;
+  border-radius: 4px;
+}

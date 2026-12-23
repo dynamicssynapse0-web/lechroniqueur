@@ -15,6 +15,13 @@ export default async function Accueil() {
 
   return (
     <section>
+      <header className="accueil-logo-simulation">
+        <img
+          src="https://via.placeholder.com/200x80?text=Logo+Medirapress"
+          alt="Logo du journal"
+          className="logo-simulation"
+        />
+      </header>
       <h1>Les articles de ceux qui font l’actualité</h1>
 
       <nav aria-label="Rubriques" className="rubriques">
