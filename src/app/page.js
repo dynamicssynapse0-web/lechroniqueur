@@ -45,13 +45,13 @@ export default async function Accueil() {
 
   return (
     <section id="articles" className="accueil">
+      <img
+        src="https://via.placeholder.com/200x80?text=Logo+Medirapress"
+        alt="Logo du journal"
+        className="logo-simulation"
+      />
       <header className="accueil-intro">
         <p className="accueil-sur-titre">L’actualité racontée par des journalistes vérifiés</p>
-        <img
-          src="https://via.placeholder.com/200x80?text=Logo+Medirapress"
-          alt="Logo du journal"
-          className="logo-simulation"
-        />
         <h1>Les articles de ceux qui font l’actualité</h1>
         <div className="accueil-defilement-container">
           <span className="accueil-defilement-item">L’actualité sans filtre.</span>
