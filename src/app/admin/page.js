@@ -76,6 +76,9 @@ export default async function Admin() {
       <Link href="/admin/demandes-partenariat" className="btn-secondaire btn-lien-pdf">
         Voir les demandes de partenariat
       </Link>
+      <Link href="/admin/animations" className="btn-secondaire btn-lien-pdf">
+        Template Animation
+      </Link>
       {error ? (
         <p className="erreur" role="alert">
           Impossible de charger les demandes. Actualisez la page.
