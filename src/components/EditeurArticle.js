@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { creerClientNavigateur } from '../lib/supabase/client';
 import { revalidateArticlesPublies } from '../app/espace/actions';
 import { urlImageProxy } from '../lib/images';
+import { redimensionnerImage } from '../lib/image-compression';
 
 const CATEGORIES = [
   'Politique', 'Société', 'Économie', 'International', 'Sport',
@@ -234,10 +235,19 @@ export default function EditeurArticle({ utilisateurId, auteur, articleInitial =
 
     try {
       if (image) {
-        const chemin = `${utilisateurId}/${crypto.randomUUID()}.${TYPES_IMAGE[image.type]}`;
+        const imageCompressee = await redimensionnerImage(image, {
+          maxWidth: 1400,
+          maxHeight: 900,
+          quality: 0.7,
+        });
+        const chemin = `${utilisateurId}/${crypto.randomUUID()}.jpg`;
         const { error: erreurEnvoi } = await supabase.storage
           .from('couvertures')
-          .upload(chemin, image, { contentType: image.type, upsert: false, cacheControl: '31536000' });
+          .upload(chemin, imageCompressee, {
+            contentType: imageCompressee.type,
+            upsert: false,
+            cacheControl: '31536000',
+          });
         if (erreurEnvoi) {
           setErreurServeur('L’envoi de l’image a échoué. Vérifiez votre connexion et réessayez.');
           return;

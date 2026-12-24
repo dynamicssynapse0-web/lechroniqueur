@@ -1,5 +1,6 @@
 import { creerClientNavigateur } from './supabase/client';
 import { normaliserTelephone } from './telephone';
+import { redimensionnerImage } from './image-compression';
 
 const EXTENSIONS_CARTE = {
   'image/jpeg': 'jpg',
@@ -23,11 +24,18 @@ export async function envoyerDemande(valeurs, carte, photo) {
   const extensionPhoto = EXTENSIONS_PHOTO[photo?.type];
   if (!extensionPhoto) return 'Format de photo non accepté.';
 
+  // Compression côté client avant upload (réduit le poids stocké chez Supabase)
+  const carteAEEnvoyer = carte.type.startsWith('image/')
+    ? await redimensionnerImage(carte, { maxWidth: 1600, maxHeight: 1600, quality: 0.7 })
+    : carte;
+
+  const photoAEEnvoyer = await redimensionnerImage(photo, { maxWidth: 800, maxHeight: 800, quality: 0.7 });
+
   // 1. Dépôt de la carte de presse dans le dossier privé d’attente
   const cheminCarte = `depot/${crypto.randomUUID()}.${extensionCarte}`;
   const { error: erreurCarte } = await supabase.storage
     .from('cartes-presse')
-    .upload(cheminCarte, carte, { contentType: carte.type, upsert: false });
+    .upload(cheminCarte, carteAEEnvoyer, { contentType: carteAEEnvoyer.type, upsert: false });
 
   if (erreurCarte) {
     return 'L’envoi de la carte de presse a échoué. Vérifiez votre connexion et réessayez.';
@@ -37,8 +45,8 @@ export async function envoyerDemande(valeurs, carte, photo) {
   const cheminPhoto = `depot/${crypto.randomUUID()}.${extensionPhoto}`;
   const { error: erreurPhoto } = await supabase.storage
     .from('photos-profil')
-    .upload(cheminPhoto, photo, {
-      contentType: photo.type,
+    .upload(cheminPhoto, photoAEEnvoyer, {
+      contentType: photoAEEnvoyer.type,
       upsert: false,
       cacheControl: '31536000',
     });

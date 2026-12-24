@@ -10,6 +10,7 @@ import { urlPhoto } from '../lib/photos';
 import { verifierPhoto, EXTENSIONS_PHOTO } from '../lib/verifierPhoto';
 import { creerClientNavigateur } from '../lib/supabase/client';
 import { enregistrerProfil } from '../app/espace/profil/actions';
+import { redimensionnerImage } from '../lib/image-compression';
 
 const BIO_MAX = 500;
 
@@ -102,11 +103,16 @@ export default function EditerProfil({ utilisateurId, photoChemin, identite, ini
 
     // 1. Envoi de la nouvelle photo, s'il y en a une
     if (photo) {
-      chemin = `${utilisateurId}/${crypto.randomUUID()}.${EXTENSIONS_PHOTO[photo.type]}`;
+      const photoCompressee = await redimensionnerImage(photo, {
+        maxWidth: 800,
+        maxHeight: 800,
+        quality: 0.7,
+      });
+      chemin = `${utilisateurId}/${crypto.randomUUID()}.jpg`;
       const { error } = await supabase.storage
         .from('photos-profil')
-        .upload(chemin, photo, {
-          contentType: photo.type,
+        .upload(chemin, photoCompressee, {
+          contentType: photoCompressee.type,
           upsert: false,
           cacheControl: '31536000',
         });

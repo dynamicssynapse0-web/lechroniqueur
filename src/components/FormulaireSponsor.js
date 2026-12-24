@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { creerClientNavigateur } from '../lib/supabase/client';
 import { verifierPhoto, EXTENSIONS_PHOTO } from '../lib/verifierPhoto';
+import { redimensionnerImage } from '../lib/image-compression';
 import {
   creerSponsor,
   modifierSponsor,
@@ -56,11 +57,16 @@ export default function FormulaireSponsor({
     let chemin = '';
 
     if (logo) {
-      chemin = `sponsors/${crypto.randomUUID()}.${EXTENSIONS_PHOTO[logo.type]}`;
+      const logoCompresse = await redimensionnerImage(logo, {
+        maxWidth: 400,
+        maxHeight: 400,
+        quality: 0.8,
+      });
+      chemin = `sponsors/${crypto.randomUUID()}.jpg`;
       const { error } = await supabase.storage
         .from('logos-sponsors')
-        .upload(chemin, logo, {
-          contentType: logo.type,
+        .upload(chemin, logoCompresse, {
+          contentType: logoCompresse.type,
           upsert: false,
           cacheControl: '31536000',
         });

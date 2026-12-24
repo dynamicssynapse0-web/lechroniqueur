@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { creerClientNavigateur } from '../../lib/supabase/client';
 import { urlTemplateImage } from '../../lib/templates';
+import { redimensionnerImage } from '../../lib/image-compression';
 
 export default function AdminAnimations() {
   const [templates, setTemplates] = useState([]);
@@ -67,9 +68,16 @@ export default function AdminAnimations() {
     const titreInput = document.querySelector('input[name="titre"]');
     const texteInput = document.querySelector('textarea[name="texte"]');
 
+    // Compression côté client avant envoi (économise le stockage Supabase)
+    const imageCompressee = await redimensionnerImage(fichierSelectionne, {
+      maxWidth: 900,
+      maxHeight: 600,
+      quality: 0.75,
+    });
+
     formData.append('titre', titreInput?.value || '');
     formData.append('texte', texteInput?.value || '');
-    formData.append('image', fichierSelectionne);
+    formData.append('image', imageCompressee);
 
     try {
       const reponse = await fetch('/api/admin/animations/creer', {
