@@ -79,6 +79,9 @@ export default async function Admin() {
       <Link href="/admin/animations" className="btn-secondaire btn-lien-pdf">
         Template Animation
       </Link>
+      <Link href="/admin/banniere" className="btn-secondaire btn-lien-pdf">
+        Bannière d’accueil
+      </Link>
       {error ? (
         <p className="erreur" role="alert">
           Impossible de charger les demandes. Actualisez la page.
