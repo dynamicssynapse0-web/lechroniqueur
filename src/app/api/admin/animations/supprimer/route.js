@@ -1,4 +1,4 @@
-import { creerClientServeur } from '../../../../lib/supabase/serveur';
+import { creerClientServeur } from '../../../../../lib/supabase/serveur';
 
 export async function DELETE(req) {
   const supabase = await creerClientServeur();

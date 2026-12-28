@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import '../../components/admin-banniere.css';
+import '../../../components/admin-banniere.css';
 
 const STORAGE_BASE = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/bannieres/`

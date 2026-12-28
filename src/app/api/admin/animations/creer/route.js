@@ -1,4 +1,4 @@
-import { creerClientServeur } from '../../../../lib/supabase/serveur';
+import { creerClientServeur } from '../../../../../lib/supabase/serveur';
 
 export async function POST(req) {
   const supabase = await creerClientServeur();

@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { creerClientNavigateur } from '../../lib/supabase/client';
-import { urlTemplateImage } from '../../lib/templates';
-import { redimensionnerImage } from '../../lib/image-compression';
+import { creerClientNavigateur } from '../lib/supabase/client';
+import { urlTemplateImage } from '../lib/templates';
+import { redimensionnerImage } from '../lib/image-compression';
 
 export default function AdminAnimations() {
   const [templates, setTemplates] = useState([]);
