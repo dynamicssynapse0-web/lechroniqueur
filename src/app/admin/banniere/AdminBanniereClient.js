@@ -10,12 +10,21 @@ const STORAGE_BASE = process.env.NEXT_PUBLIC_SUPABASE_URL
 
 /**
  * Formulaire réservé à l’administrateur pour créer / modifier la bannière
- * d’accueil (image + texte). L’envoi est vérifié côté serveur par l’API route
- * (seul un compte avec le rôle « admin » peut l’enregistrer).
+ * d’accueil (image + texte + couleurs). L’envoi est vérifié côté serveur par
+ * l’API route (seul un compte avec le rôle « admin » peut l’enregistrer).
  */
 export default function AdminBanniereClient({ banniereInitiale }) {
   const [titre, setTitre] = useState(banniereInitiale?.titre || '');
   const [texte, setTexte] = useState(banniereInitiale?.texte || '');
+  const [couleurFond, setCouleurFond] = useState(
+    banniereInitiale?.couleur_fond || '#f5f8ff'
+  );
+  const [couleurTitre, setCouleurTitre] = useState(
+    banniereInitiale?.couleur_titre || 'var(--bleu)'
+  );
+  const [couleurTexte, setCouleurTexte] = useState(
+    banniereInitiale?.couleur_texte || '#2c3e50'
+  );
   const [fichierSelectionne, setFichierSelectionne] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [imageActuelle, setImageActuelle] = useState(
@@ -60,6 +69,9 @@ export default function AdminBanniereClient({ banniereInitiale }) {
     const formData = new FormData();
     formData.append('titre', titre.trim());
     formData.append('texte', texte.trim());
+    formData.append('couleur_fond', couleurFond);
+    formData.append('couleur_titre', couleurTitre);
+    formData.append('couleur_texte', couleurTexte);
 
     if (fichierSelectionne) {
       formData.append('image', fichierSelectionne);
@@ -147,6 +159,48 @@ export default function AdminBanniereClient({ banniereInitiale }) {
         </div>
 
         <div className="champ">
+          <label htmlFor="couleur_fond">Couleur de fond</label>
+          <input
+            id="couleur_fond"
+            name="couleur_fond"
+            type="color"
+            value={couleurFond}
+            onChange={(e) => setCouleurFond(e.target.value)}
+          />
+          <span className="conseil">
+            {couleurFond} (par défaut : #f5f8ff)
+          </span>
+        </div>
+
+        <div className="champ">
+          <label htmlFor="couleur_titre">Couleur du titre</label>
+          <input
+            id="couleur_titre"
+            name="couleur_titre"
+            type="color"
+            value={couleurTitre}
+            onChange={(e) => setCouleurTitre(e.target.value)}
+          />
+          <span className="conseil">
+            {couleurTitre} (par défaut : var(--bleu))
+          </span>
+        </div>
+
+        <div className="champ">
+          <label htmlFor="couleur_texte">Couleur du texte</label>
+          <input
+            id="couleur_texte"
+            name="couleur_texte"
+            type="color"
+            value={couleurTexte}
+            onChange={(e) => setCouleurTexte(e.target.value)}
+          />
+          <span className="conseil">
+            {couleurTexte} (par défaut : #2c3e50)
+          </span>
+        </div>
+
+        <div className="champ">
           <label htmlFor="image">Image de la bannière (PNG, JPG, WEBP)</label>
           <input
             id="image"
@@ -182,8 +236,8 @@ export default function AdminBanniereClient({ banniereInitiale }) {
       </form>
 
       <p className="note">
-        L’image affichée sur la page publique est mise à jour immédiatement
-        après l’enregistrement.
+        L’image et les couleurs affichées sur la page publique sont mises à jour
+        immédiatement après l’enregistrement.
       </p>
     </div>
   );

@@ -48,7 +48,7 @@ export default async function Accueil() {
 
   return (
     <section id="articles" className="accueil">
-      {banniere && <BanniereAccueil {...banniere} />}
+      {banniere && <BanniereAccueil {...banniere} couleurs={banniere} />}
       <header className="accueil-intro">
         <p className="accueil-sur-titre">L’actualité racontée par des journalistes vérifiés</p>
         <h1>Les articles de ceux qui font l’actualité</h1>

@@ -12,7 +12,7 @@ export async function lireBanniereAccueil() {
   const supabase = creerClientPublic();
   const { data } = await supabase
     .from('banniere_accueil')
-    .select('titre, texte, image_path, image_alt')
+    .select('titre, texte, image_path, image_alt, couleur_fond, couleur_titre, couleur_texte')
     .eq('active', true)
     .order('created_at', { ascending: false })
     .maybeSingle();

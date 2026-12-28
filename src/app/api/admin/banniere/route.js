@@ -25,6 +25,9 @@ export async function POST(req) {
   const formData = await req.formData();
   const titre = formData.get('titre');
   const texte = formData.get('texte');
+  const couleurFond = formData.get('couleur_fond') || '#f5f8ff';
+  const couleurTitre = formData.get('couleur_titre') || 'var(--bleu)';
+  const couleurTexte = formData.get('couleur_texte') || '#2c3e50';
   const image = formData.get('image');
   const supprimerImage = formData.get('supprimer_image') === '1';
 
@@ -75,6 +78,9 @@ export async function POST(req) {
   const payload = {
     titre: String(titre).trim(),
     texte: String(texte).trim(),
+    couleur_fond: String(couleurFond).trim(),
+    couleur_titre: String(couleurTitre).trim(),
+    couleur_texte: String(couleurTexte).trim(),
     image_path: imagePath,
     image_alt: String(titre).trim(),
     active: true,
