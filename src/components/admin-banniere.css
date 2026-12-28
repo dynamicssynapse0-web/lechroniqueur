@@ -1,0 +1,72 @@
+/* Formulaire admin : bannière d’accueil */
+.admin-banniere {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.admin-banniere h2 {
+  margin-top: 0;
+}
+
+.aide {
+  margin: 0 0 1.5rem;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.conseil,
+.note {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.apercu-image {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.apercu-image img {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+.btn-supprimer-apercu {
+  background: var(--rouge, #c0392b);
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-supprimer-apercu:hover {
+  opacity: 0.9;
+}
+
+.admin-message {
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.admin-message.succes {
+  background: #e7f4ea;
+  color: #1e7a34;
+  border: 1px solid #b7dfc6;
+}
+
+.admin-message.erreur {
+  background: #fdecea;
+  color: #c0392b;
+  border: 1px solid #f5b7b1;
+}

@@ -1,0 +1,73 @@
+/* Bannière de la page d'accueil : image + texte côte à côte */
+.banniere-accueil {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.5rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto 2.5rem;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.banniere-image {
+  display: flex;
+  justify-content: center;
+}
+
+.banniere-image img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  object-fit: cover;
+}
+
+.banniere-texte {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.banniere-titre {
+  margin: 0 0 0.75rem;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: #111;
+}
+
+.banniere-corps {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #333;
+}
+
+@media (max-width: 768px) {
+  .banniere-accueil {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.5rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .banniere-image {
+    order: -1;
+  }
+
+  .banniere-image img {
+    max-width: 100%;
+  }
+
+  .banniere-titre {
+    font-size: 1.35rem;
+  }
+
+  .banniere-corps {
+    font-size: 1rem;
+  }
+}

@@ -1,7 +1,9 @@
 import AccueilFiltre from '../components/AccueilFiltre';
 import Publicite from '../components/Publicite';
+import BanniereAccueil from '../components/BanniereAccueil';
 import { lireArticlesPublies } from '../lib/publics';
-import { urlImage, urlImageProxy } from '../lib/images';
+import { lireBanniereAccueil } from '../lib/banniere';
+import { urlImageProxy } from '../lib/images';
 import { rubriquesDepuisArticles } from '../lib/rubriques';
 import { formaterDate } from '../lib/format';
 import { auteurAffichage, normaliser } from '../lib/journalistes';
@@ -36,20 +38,17 @@ function versVue(a) {
 }
 
 export default async function Accueil() {
-  const [articles, videos] = await Promise.all([
+  const [articles, videos, banniere] = await Promise.all([
     lireArticlesPublies({ limite: LIMITE_ARTICLES }),
     lireVideosPubliees({ limite: 12 }),
+    lireBanniereAccueil(),
   ]);
   const vues = articles.map(versVue);
   const rubriques = rubriquesDepuisArticles([...articles, ...videos]);
 
   return (
     <section id="articles" className="accueil">
-      <img
-        src="https://via.placeholder.com/200x80?text=Logo+Medirapress"
-        alt="Logo du journal"
-        className="logo-simulation"
-      />
+      {banniere && <BanniereAccueil {...banniere} />}
       <header className="accueil-intro">
         <p className="accueil-sur-titre">L’actualité racontée par des journalistes vérifiés</p>
         <h1>Les articles de ceux qui font l’actualité</h1>
