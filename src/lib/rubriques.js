@@ -9,6 +9,7 @@ export const RUBRIQUES = [
   { nom: 'Éducation', slug: 'education' },
   { nom: 'Environnement', slug: 'environnement' },
   { nom: 'Technologie', slug: 'technologie' },
+  { nom: 'Science et intelligence artificielle', slug: 'science-ia' },
 ];
 
 export const rubriqueParSlug = (slug) => RUBRIQUES.find((r) => r.slug === slug);

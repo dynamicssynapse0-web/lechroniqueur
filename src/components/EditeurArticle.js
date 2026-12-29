@@ -9,7 +9,7 @@ import { redimensionnerImage } from '../lib/image-compression';
 
 const CATEGORIES = [
   'Politique', 'Société', 'Économie', 'International', 'Sport',
-  'Culture', 'Santé', 'Éducation', 'Environnement', 'Technologie',
+  'Culture', 'Santé', 'Éducation', 'Environnement', 'Technologie', 'Science et intelligence artificielle',
 ];
 
 const TYPES_IMAGE = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
